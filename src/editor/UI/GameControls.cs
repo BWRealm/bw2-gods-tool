@@ -183,11 +183,21 @@ internal sealed partial class MainForm
             Send(new Command(Feature.Spawn, Mode.Once, kinds[type], entityGenusComboBox.SelectedIndex, owner));
         };
         visualEffectTypeComboBox.Items.AddRange(Catalog.Effects);
+        visualEffectDurationComboBox.Items.AddRange(new[] { "1", "2", "10", "15", "30", "60" });
         visualEffectScaleComboBox.SelectedIndex = visualEffectDurationComboBox.SelectedIndex = 0;
+        visualEffectScaleComboBox.AccessibleName = "Effect scale";
+        visualEffectDurationComboBox.AccessibleName = "Duration in seconds";
+        hints.SetToolTip(visualEffectScaleComboBox, "Effect scale. Only 1 is supported.");
+        hints.SetToolTip(visualEffectDurationComboBox, "Duration in seconds (1–60)");
         createVisualEffectButton.Click += (_, _) =>
         {
-            if (visualEffectTypeComboBox.SelectedIndex < 0) { Notify("Choose a visual effect first."); return; }
-            Send(new Command(Feature.Effect, Mode.Once, visualEffectTypeComboBox.SelectedIndex + 1, 1, 5));
+            if (!Commands.TryEffect(visualEffectTypeComboBox.SelectedIndex, visualEffectScaleComboBox.Text,
+                visualEffectDurationComboBox.Text, out var effect))
+            {
+                Notify("Choose an effect, scale 1 and a duration from 1 to 60 seconds.");
+                return;
+            }
+            Send(effect);
         };
         var edits = abodeRotateDeleteCheckedListBox;
         edits.ItemCheck += (_, e) =>

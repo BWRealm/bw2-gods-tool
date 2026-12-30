@@ -67,6 +67,24 @@ public class CoreTests
     public void RejectMissingSelection(int type, int level) =>
         Assert.Throws<ArgumentOutOfRangeException>(() => Commands.Army(type, level, 20, 0, 1));
 
+    [TestCase(0, "1", "1", true)]
+    [TestCase(483, "1", "60", true)]
+    [TestCase(-1, "1", "5", false)]
+    [TestCase(484, "1", "5", false)]
+    [TestCase(1, "2", "5", false)]
+    [TestCase(1, "1", "0", false)]
+    [TestCase(1, "1", "61", false)]
+    [TestCase(1, "1", "invalid", false)]
+    public void EffectUsesSelectedDurationOrRejectsInput(int selection, string scale, string duration, bool valid)
+    {
+        Assert.That(Commands.TryEffect(selection, scale, duration, out var effect), Is.EqualTo(valid));
+        if (!valid) return;
+        Assert.That(effect.Id, Is.EqualTo(Feature.Effect));
+        Assert.That(effect.Value, Is.EqualTo(selection + 1));
+        Assert.That(effect.Option, Is.EqualTo(1));
+        Assert.That(effect.Owner, Is.EqualTo(int.Parse(duration)));
+    }
+
     [Test]
     public void ActionIsIndependentOfDuration()
     {

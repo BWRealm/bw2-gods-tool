@@ -41,6 +41,17 @@ internal static class Commands
     public static Command Perform(Feature id, int selection, int repeat) =>
         new(id, Mode.Once, selection, repeat);
 
+    public static bool TryEffect(int selection, string scale, string duration, out Command command)
+    {
+        command = default;
+        if (selection < 0 || selection >= Catalog.Effects.Length || scale != "1" ||
+            !int.TryParse(duration, NumberStyles.None, CultureInfo.InvariantCulture, out var seconds) ||
+            seconds is < 1 or > 60) return false;
+        // In the effect slot the option and owner fields carry scale and seconds.
+        command = new Command(Feature.Effect, Mode.Once, selection + 1, 1, seconds);
+        return true;
+    }
+
     public static bool TryLand(string name, out Command command)
     {
         command = default;
