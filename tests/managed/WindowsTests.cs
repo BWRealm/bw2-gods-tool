@@ -52,6 +52,7 @@ public class WindowsTests
         var edits = (CheckedListBox)Find("AbodeRotateDeleteCheckedListBox");
         Assert.Multiple(() =>
         {
+            Assert.That(edits.Width, Is.EqualTo(Find("EntityTypeComboBox").Width), "Removing the scrollbar must preserve column width.");
             Assert.That(edits.GetItemRectangle(1).Bottom, Is.LessThanOrEqualTo(edits.ClientSize.Height), "Both hand actions must be visible.");
             Assert.That(Find("PlayerColourLabel").Bottom, Is.LessThanOrEqualTo(Find("PlayerColourComboBox").Top));
             Assert.That(Find("TributeLabel").Bottom, Is.LessThanOrEqualTo(Find("TributeTextBox").Top));
