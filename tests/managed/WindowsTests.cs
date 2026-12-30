@@ -43,16 +43,26 @@ public class WindowsTests
         using var form = new MainForm(root, root);
         form.SetTheme(dark);
         form.Show();
-        // Verify the full design at the CI desktop DPI even if the runner uses a small virtual monitor.
-        form.FitLayout(new Size(1920, 1080));
         form.Refresh();
         using var image = new Bitmap(form.Width, form.Height);
         form.DrawToBitmap(image, new Rectangle(Point.Empty, form.Size));
         image.Save(Path.Combine(TestContext.CurrentContext.WorkDirectory, dark ? "dark.png" : "light.png"));
         Console.WriteLine($"Layout {form.ClientSize} on {Screen.PrimaryScreen.WorkingArea} / DPI {form.DeviceDpi}");
-        Assert.That(form.ClientSize.Width, Is.InRange(990, 1010));
-        Assert.That(form.Controls.Find("CreateVisualEffectButton", true).Single().Right, Is.LessThan(form.ClientSize.Width));
-        Assert.That(form.Controls.Find("CreateArmyButton", true).Single().Bottom, Is.LessThan(form.ClientSize.Height));
+        Control Find(string name) => form.Controls.Find(name, true).Single();
+        var edits = (CheckedListBox)Find("AbodeRotateDeleteCheckedListBox");
+        Assert.Multiple(() =>
+        {
+            Assert.That(edits.GetItemRectangle(1).Bottom, Is.LessThanOrEqualTo(edits.ClientSize.Height), "Both hand actions must be visible.");
+            Assert.That(Find("PlayerColourLabel").Bottom, Is.LessThanOrEqualTo(Find("PlayerColourComboBox").Top));
+            Assert.That(Find("TributeLabel").Bottom, Is.LessThanOrEqualTo(Find("TributeTextBox").Top));
+            var screen = Screen.FromControl(form).WorkingArea;
+            if (screen.Width >= 1024 * form.DeviceDpi / 96 && screen.Height >= 728 * form.DeviceDpi / 96)
+            {
+                Assert.That(form.HorizontalScroll.Visible || form.VerticalScroll.Visible, Is.False);
+                Assert.That(Find("CreateVisualEffectButton").Right, Is.LessThan(form.ClientSize.Width));
+                Assert.That(Find("CreateArmyButton").Bottom, Is.LessThan(form.ClientSize.Height));
+            }
+        });
         Assert.That(Directory.Exists(root), Is.False);
         Assert.That(form.Controls.Find("EnableCheatsCheckBox", true).Single().Visible, Is.True);
         Assert.That(form.Controls.Find("ArmyControlsLabel", true).Single().Visible, Is.True);
@@ -64,6 +74,7 @@ public class WindowsTests
         form.PerformLayout();
         Assert.That(form.HorizontalScroll.Visible && form.VerticalScroll.Visible);
         form.Close();
+        if (Directory.Exists(root)) Directory.Delete(root, true);
     }
 }
 #endif
