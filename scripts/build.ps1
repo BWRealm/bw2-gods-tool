@@ -15,7 +15,8 @@ $version = (Get-Content VERSION -Raw).Trim()
 $exe = "bw2-gods-tool-$version-win-x86.exe"
 Copy-Item src/editor/bin/Release/net48/Bw2.GodsTool.exe "dist/$exe"
 $hash = (Get-FileHash "dist/$exe" -Algorithm SHA256).Hash.ToLowerInvariant()
-"$hash  $exe" | Set-Content "dist/SHA256SUMS.txt" -Encoding ascii
+# Preserve LF for checksum readers that treat CR as part of the filename.
+"$hash  $exe`n" | Set-Content "dist/SHA256SUMS.txt" -Encoding ascii -NoNewline
 
 # Run the exact download from an empty directory without a DLL, .config or game.
 $smoke = Join-Path $env:TEMP ([Guid]::NewGuid().ToString())
