@@ -16,3 +16,26 @@ $exe = "bw2-gods-tool-$version-win-x86.exe"
 Copy-Item src/editor/bin/Release/net48/Bw2.GodsTool.exe "dist/$exe"
 $hash = (Get-FileHash "dist/$exe" -Algorithm SHA256).Hash.ToLowerInvariant()
 "$hash  $exe" | Set-Content "dist/SHA256SUMS.txt" -Encoding ascii
+
+# Run the exact download from an empty directory without a DLL, .config or game.
+$smoke = Join-Path $env:TEMP ([Guid]::NewGuid().ToString())
+New-Item -ItemType Directory $smoke | Out-Null
+try {
+    Copy-Item "dist/$exe" $smoke
+    $editor = Start-Process -FilePath "$smoke/$exe" -WorkingDirectory $smoke -PassThru
+    try {
+        if (!$editor.WaitForInputIdle(15000)) { throw 'Editor failed startup.' }
+        $editor.Refresh()
+        if ($editor.HasExited -or $editor.MainWindowTitle -notlike "*God's Tool*") { throw 'Main window unavailable.' }
+        if (!$editor.CloseMainWindow() -or !$editor.WaitForExit(10000) -or $editor.ExitCode -ne 0) {
+            throw 'Editor did not exit cleanly.'
+        }
+    } finally {
+        if (!$editor.HasExited) { $editor.Kill() }
+        $editor.Dispose()
+    }
+    if (@(Get-ChildItem $smoke).Count -ne 1) { throw 'Unexpected files beside the editor.' }
+    Write-Host 'Standalone EXE startup and shutdown passed.'
+} finally {
+    Remove-Item $smoke -Recurse -Force
+}

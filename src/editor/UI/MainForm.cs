@@ -10,209 +10,137 @@ namespace Bw2.GodsTool;
 
 internal sealed partial class MainForm : Form
 {
-    private static readonly Color Rail = Color.FromArgb(23, 35, 48);
-    private static readonly Color Accent = Color.FromArgb(15, 111, 102);
-    private static readonly Color Gold = Color.FromArgb(248, 203, 117);
-    private readonly Dictionary<string, (Panel Body, Button Tab)> pages = new();
-    private readonly List<Action> refreshStats = new();
-    private readonly List<CheckBox> sessionChecks = new();
+    private readonly Artwork artwork = new();
     private readonly GameClient client = new();
-    private readonly Timer timer = new() { Interval = 250 };
     private readonly string gameRoot;
     private readonly string localRoot;
-    private readonly Panel body = new() { Dock = DockStyle.Fill };
-    private readonly FlowLayoutPanel rail = new() { Dock = DockStyle.Left, Width = 175, BackColor = Rail,
-        FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true };
-    private readonly Label status = new() { AutoSize = false, TextAlign = ContentAlignment.MiddleRight, Dock = DockStyle.Right, Width = 205 };
-    private readonly Label title = new() { Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft };
-    private readonly Label message = new() { Dock = DockStyle.Bottom, Height = 38, TextAlign = ContentAlignment.MiddleLeft,
-        Padding = new Padding(24, 0, 8, 0), AutoEllipsis = true };
-    private readonly Button connect = ActionButton("Connect", 138);
-    private readonly Label exeLabel = Caption("white.exe", 403);
-    private readonly Label[] counters = { Caption("—", 176), Caption("—", 176), Caption("—", 176) };
+    private readonly List<CheckBox> sessionChecks = new();
+    private readonly List<Action> refreshStats = new();
     private string selectedPath = "white.exe";
-    private bool busy, live, resetting, dark;
-    private int y;
-    private Panel page = null!;
-    internal IEnumerable<string> PageNames => pages.Keys;
+    private bool dark, busy, live, resetting, configured;
+    private bool wasConnected;
+    private GameSettings? profiles;
+    private Form? diagnostics;
 
-    public MainForm(string gameRoot, string? userRoot = null)
+    internal MainForm(string gameRoot, string? userRoot = null)
     {
         this.gameRoot = gameRoot;
         localRoot = userRoot ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "BWRealm", "GodsTool");
-        Text = "BW2 God's Tool";
-        Font = new Font("Segoe UI", 10);
-        StartPosition = FormStartPosition.CenterScreen;
-        AutoScaleDimensions = new SizeF(96, 96);
-        AutoScaleMode = AutoScaleMode.Dpi;
-        ClientSize = new Size(864, 592);
-        MinimumSize = new Size(720, 480);
-        SuspendLayout();
-        var header = new Panel { Dock = DockStyle.Top, Height = 72, Padding = new Padding(25, 0, 25, 0) };
-        title.Font = new Font(Font.FontFamily, 19, FontStyle.Bold);
-        header.Controls.Add(title);
-        header.Controls.Add(status);
-        Controls.Add(body);
-        Controls.Add(message);
-        Controls.Add(header);
-        Controls.Add(rail);
-        var brand = new Label { Text = "God's Tool", ForeColor = Color.White, Font = new Font(Font.FontFamily, 17, FontStyle.Bold),
-            Margin = new Padding(17, 23, 0, 0), Width = 156, Height = 34 };
-        rail.Controls.Add(brand);
-        rail.Controls.Add(new Label { Text = "BLACK && WHITE 2", ForeColor = Gold, Font = new Font(Font.FontFamily, 8, FontStyle.Bold),
-            Margin = new Padding(20, 0, 0, 23), Width = 145, Height = 21 });
-        BuildSession();
-        BuildPlayer();
-        BuildCreature();
-        BuildArmy();
-        BuildWorld();
-        BuildOptions();
-        BuildProfiles();
-        BuildHelp();
-        rail.Controls.Add(new Label { Text = "v" + Application.ProductVersion.Split('+')[0] + "    /    x86",
-            ForeColor = Color.Silver, Width = 148, Margin = new Padding(20, 22, 0, 0) });
-        ApplyTheme();
-        ShowPage("Session");
+        InitializeComponent();
+        DoubleBuffered = true;
+        MinimumSize = new Size(600, 420);
+        Text = "Black and White 2 - God's Tool";
+        editorVersionLabel.Text = "v" + Application.ProductVersion.Split('+')[0];
+        notificationLabel.LinkBehavior = LinkBehavior.NeverUnderline;
+        notificationLabel.LinkColor = Color.Black;
+        notificationLabel.LinkArea = new LinkArea(0, 0);
+        EnableMenus();
+        LoadPreferences();
+        SetTheme(dark);
+        ConfigureLauncher();
+        BindGameControls();
+        enableCheatsCheckBox.Click += async (_, _) =>
+        {
+            if (!enableCheatsCheckBox.Checked) { ResetSession(); Poll(); return; }
+            busy = true;
+            enableCheatsCheckBox.Enabled = false;
+            connectionLabel.Text = "Connecting...";
+            try
+            {
+                await client.ConnectAsync(selectedPath, localRoot);
+                wasConnected = true;
+                Notify("Connected. Load a land to edit.");
+            }
+            catch (Exception ex)
+            {
+                enableCheatsCheckBox.Checked = false;
+                Notify("Could not connect to the game.");
+                MessageBox.Show(this, ex.Message, "Game connection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            finally { busy = false; enableCheatsCheckBox.Enabled = true; Poll(); }
+        };
+        var timer = new Timer(components) { Interval = 250 };
         timer.Tick += (_, _) => Poll();
         timer.Start();
         Poll();
-        Notify("Start the game, load a land, then connect.");
-        ResumeLayout(true);
+        Notify("Load a land, then select Enable Cheats.");
     }
 
     protected override void OnFormClosing(FormClosingEventArgs e)
     {
         if (busy) { e.Cancel = true; Notify("Waiting for the game connection to finish."); return; }
         base.OnFormClosing(e);
+        if (!e.Cancel) Guard(SavePreferences);
     }
 
-    protected override void Dispose(bool disposing)
+    private void EnableMenus()
     {
-        if (disposing) { timer.Dispose(); client.Dispose(); }
-        base.Dispose(disposing);
-    }
-
-    private void BeginPage(string name)
-    {
-        page = new Panel { Dock = DockStyle.Fill, AutoScroll = true, Visible = false, Name = name };
-        body.Controls.Add(page);
-        var tab = ActionButton("    " + name, 155);
-        tab.Height = 42;
-        tab.Margin = new Padding(10, 2, 0, 2);
-        tab.TextAlign = ContentAlignment.MiddleLeft;
-        tab.Click += (_, _) => ShowPage(name);
-        rail.Controls.Add(tab);
-        pages.Add(name, (page, tab));
-        y = 8;
-    }
-
-    internal void ShowPage(string name)
-    {
-        title.Text = name;
-        foreach (var pair in pages)
+        void Menu(Panel? selected)
         {
-            bool selected = pair.Key == name;
-            pair.Value.Body.Visible = selected;
-            pair.Value.Tab.BackColor = selected ? Color.FromArgb(44, 69, 83) : Rail;
-            pair.Value.Tab.ForeColor = selected ? Gold : Color.FromArgb(220, 229, 235);
-        }
-        pages[name].Body.BringToFront();
-    }
-
-    private static Label Caption(string text, int width) => new()
-    {
-        Text = text, Width = width, Height = 32, TextAlign = ContentAlignment.MiddleLeft,
-        AutoEllipsis = true, UseMnemonic = false
-    };
-
-    private static Button ActionButton(string text, int width) => new()
-    {
-        Text = text, Width = width, Height = 34, BackColor = Accent, ForeColor = Color.White,
-        FlatStyle = FlatStyle.Flat, FlatAppearance = { BorderSize = 0 }, Cursor = Cursors.Hand
-    };
-
-    private static Button ButtonFor(string text, Action action, int width = 125)
-    {
-        var button = ActionButton(text, width);
-        button.Click += (_, _) => action();
-        return button;
-    }
-
-    private static ComboBox SelectFrom(string[] names, int width = 220)
-    {
-        var combo = new ComboBox { Width = width, DropDownStyle = ComboBoxStyle.DropDownList, DropDownWidth = Math.Max(width, 290),
-            MaxDropDownItems = 14, IntegralHeight = false, DropDownHeight = 260 };
-        combo.Items.AddRange(names);
-        if (names.Length > 0) combo.SelectedIndex = 0;
-        return combo;
-    }
-
-    private static NumericUpDown Number(int min, int max, int value, int width = 100) => new()
-    {
-        Minimum = min, Maximum = max, Value = value, Width = width, ThousandsSeparator = true
-    };
-
-    private void Heading(string text)
-    {
-        if (y > 8) y += 12;
-        var label = Caption(text.ToUpperInvariant(), 610);
-        label.Font = new Font(Font.FontFamily, 9, FontStyle.Bold);
-        label.Tag = "heading";
-        Row(label);
-    }
-
-    private void Row(params Control[] controls)
-    {
-        int x = 26;
-        int height = controls.Max(c => c.Height);
-        foreach (var control in controls)
-        {
-            if (string.IsNullOrEmpty(control.AccessibleName))
-                control.AccessibleName = string.IsNullOrEmpty(control.Text) || control is ComboBox || control is NumericUpDown
-                    ? controls[0].Text : control.Text;
-            control.Location = new Point(x, y + (height - control.Height) / 2);
-            page.Controls.Add(control);
-            x += control.Width + 10;
-        }
-        y += height + 7;
-        page.AutoScrollMinSize = new Size(0, y + 10);
-    }
-
-    private void ApplyTheme()
-    {
-        var surface = dark ? Color.FromArgb(35, 48, 61) : Color.White;
-        BackColor = dark ? Rail : Color.FromArgb(240, 245, 245);
-        ForeColor = dark ? Color.WhiteSmoke : Rail;
-        foreach (var item in pages.Values)
-        {
-            item.Body.BackColor = surface;
-            foreach (Control child in item.Body.Controls)
+            foreach (var p in new[] { filePanel, optionsPanel, helpPanel })
             {
-                if (child.Tag as string == "heading") child.ForeColor = dark ? Gold : Accent;
-                if (child is TextBoxBase || child is ComboBox || child is NumericUpDown)
-                {
-                    child.BackColor = dark ? Rail : Color.White;
-                    child.ForeColor = ForeColor;
-                }
+                p.Visible = p == selected && !p.Visible;
+                if (p.Visible) p.BringToFront();
             }
         }
+        fileButton.Click += (_, _) => Menu(filePanel);
+        optionsButton.Click += (_, _) => Menu(optionsPanel);
+        helpButton.Click += (_, _) => Menu(helpPanel);
+        exitButton.Click += (_, _) => Close();
+        darkModeButton.Click += (_, _) => { SetTheme(!dark); Menu(null); };
+        aboutButton.Click += (_, _) => { Menu(null); ShowAbout(); };
+        keyMapButton.Click += (_, _) => { Menu(null); ShowShortcuts(); };
+        advisorsPictureBox.Click += (_, _) => ShowShortcuts();
+        siteLinkLabel.LinkClicked += (_, _) => Open("https://bwrealm.net/");
+        websitePicture.Click += (_, _) => Open("https://bwrealm.net/");
+        discordPicture.Click += (_, _) => Open("https://discord.gg/EtmRWXCWf3");
+        youtubePicture.Click += (_, _) => Open("https://www.youtube.com/results?search_query=BWRealm+Egerion");
+        foreach (var picture in new[] { advisorsPictureBox, websitePicture, discordPicture, youtubePicture })
+            picture.Cursor = Cursors.Hand;
+        hints.SetToolTip(advisorsPictureBox, "Hotkey map");
+        debugModeCheckBox.Click += (_, _) => ToggleDiagnostics();
     }
 
-    private void Notify(string text) => message.Text = text;
+    internal void SetTheme(bool enabled)
+    {
+        dark = enabled;
+        BackColor = enabled ? Color.FromArgb(46, 50, 62) : Color.FromArgb(240, 240, 240);
+        foreach (Control c in Controls)
+            if (c is Label || c is CheckBox) c.ForeColor = enabled ? Color.White : Color.Black;
+        darkModeButton.Text = enabled ? "Light Theme" : "Dark Theme";
+    }
+
+    private void Notify(string text) => notificationLabel.Text = text;
 
     private void Poll()
     {
         if (busy) return;
-        var connected = client.Connected;
-        if (!connected && connect.Text == "Disconnect") ResetSession();
+        bool connected = client.Connected;
+        if (!connected && wasConnected) ResetSession();
         live = connected && client.Read();
-        status.Text = live ? "●   In game" : connected ? "●   Waiting for a land" : "○   Disconnected";
-        status.ForeColor = live ? (dark ? Color.Turquoise : Accent) : (dark ? Gold : Color.FromArgb(89, 103, 119));
-        connect.Text = connected ? "Disconnect" : "Connect";
-        for (int i = 0; i < counters.Length; i++)
-            counters[i].Text = live ? client.Stats[(int)Feature.TownPopulation + i].ToString("N0") : "—";
-        if (live) foreach (var update in refreshStats) update();
+        connectionLabel.Text = live ? "In game" : connected ? "Waiting for land" : "Disconnected";
+        cheatStatePictureBox.Image = artwork.Get(connected ? "Active" : "Inactive");
+        connectionPictureBox.Image = artwork.Get(connected ? "Connected" : "Offline");
+        string Stat(Feature id) => live ? client.Stats[(int)id].ToString() : "N/A";
+        townPopulationTextBox.Text = Stat(Feature.TownPopulation);
+        townTechLevelTextBox.Text = Stat(Feature.Technology);
+        armyPopulationTextBox.Text = Stat(Feature.Soldiers);
+        if (diagnostics != null)
+            diagnostics.Controls[0].Text = connectionLabel.Text + Environment.NewLine + string.Join(Environment.NewLine,
+                Enum.GetValues(typeof(Feature)).Cast<Feature>().Where(id => id <= Feature.Impressiveness ||
+                    (id >= Feature.CreatureAlignment && id <= Feature.Boredom) || id >= Feature.TownPopulation && id < Feature.Count)
+                    .Select(id => id.ToString().PadRight(22) + Stat(id)));
+        if (!live) return;
+        if (!configured)
+        {
+            configured = true;
+            if (keyboardMappingCheckBox.Checked) Send(new Command(Feature.Hotkeys, Mode.Hold));
+            if (windowedModeCheckBox.Checked) Send(new Command(Feature.Windowed, value: 1));
+            if (crashDumpsCheckBox.Checked) Send(new Command(Feature.CrashDumps));
+            Notify("Game controls active.");
+        }
+        foreach (var update in refreshStats) update();
     }
 
     private bool Send(Command command)
@@ -223,7 +151,7 @@ internal sealed partial class MainForm : Form
             Notify("Sent to game   /   " + command.Id);
             return true;
         }
-        Notify("Connect to a running land on the Session page first.");
+        Notify(live ? "Check the selected values." : "Load a land and enable cheats first.");
         return false;
     }
 
@@ -231,10 +159,19 @@ internal sealed partial class MainForm : Form
     {
         client.Disconnect();
         resetting = true;
+        enableCheatsCheckBox.Checked = false;
         foreach (var check in sessionChecks) check.Checked = false;
-        resetting = false;
-        live = false;
-        connect.Text = "Connect";
-        Notify("Disconnected. Session locks have been cleared.");
+        for (int i = 0; i < abodeRotateDeleteCheckedListBox.Items.Count; ++i)
+            abodeRotateDeleteCheckedListBox.SetItemChecked(i, false);
+        wasConnected = resetting = live = configured = false;
+        Notify("Disconnected. Session locks cleared.");
     }
+
+    private void Guard(Action action)
+    {
+        try { action(); }
+        catch (Exception ex) { MessageBox.Show(this, ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+    }
+
+    private void Open(string address) => Guard(() => Process.Start(new ProcessStartInfo(address) { UseShellExecute = true })?.Dispose());
 }

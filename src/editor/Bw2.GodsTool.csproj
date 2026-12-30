@@ -3,12 +3,14 @@
     <TargetFramework>net48</TargetFramework>
     <PlatformTarget>x86</PlatformTarget>
     <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>Resources/GodsTool.ico</ApplicationIcon>
     <OutputType>WinExe</OutputType>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <BridgeDirectory>../../build/src/native/$(Configuration)</BridgeDirectory>
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Bw2.GodsTool.Tests" />
+    <EmbeddedResource Include="Resources/*.png" LogicalName="%(Filename)%(Extension)" />
     <Reference Include="System.Management" />
     <EmbeddedResource Include="$(BridgeDirectory)/Bw2.GodsTool.Native.dll" LogicalName="Bw2.GodsTool.Native.dll" />
     <EmbeddedResource Include="../../LICENSE" LogicalName="GPL.txt" />

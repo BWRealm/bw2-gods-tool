@@ -2,6 +2,7 @@
 using System;
 using System.Drawing;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
@@ -33,21 +34,29 @@ public class WindowsTests
     public void RefuseNonGameExecutable() =>
         Assert.That(GameClient.Supported(typeof(WindowsTests).Assembly.Location), Is.False);
 
-    [Test]
-    public void FormOpensWithoutGameAndAllPagesRender()
+    [TestCase(false)]
+    [TestCase(true)]
+    public void OriginalFormKeepsAllThreeColumnsAndScrollsOnSmallScreens(bool dark)
     {
         Application.EnableVisualStyles();
-        using var form = new MainForm(Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString()), TestContext.CurrentContext.WorkDirectory);
+        string root = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
+        using var form = new MainForm(root, root);
+        form.SetTheme(dark);
         form.Show();
-        foreach (var page in form.PageNames)
-        {
-            form.ShowPage(page);
-            form.Refresh();
-            using var image = new Bitmap(form.Width, form.Height);
-            form.DrawToBitmap(image, form.Bounds with { X = 0, Y = 0 });
-            image.Save(Path.Combine(TestContext.CurrentContext.WorkDirectory, page + ".png"));
-        }
-        Assert.That(form.PageNames, Does.Contain("Creature"));
+        form.Refresh();
+        Assert.That(Directory.Exists(root), Is.False);
+        Assert.That(form.Controls.Find("EnableCheatsCheckBox", true).Single().Visible, Is.True);
+        Assert.That(form.Controls.Find("ArmyControlsLabel", true).Single().Visible, Is.True);
+        var track = (TrackBar)form.Controls.Find("CreatureSizeTrackBar", true).Single();
+        Assert.That(track.Orientation, Is.EqualTo(Orientation.Vertical));
+        Assert.That(form.Controls.OfType<TrackBar>().Count(), Is.EqualTo(11));
+        Assert.That(form.Controls.Find("PlayerAlignmentTrackBar", true).Single().Left, Is.LessThan(track.Left));
+        using var image = new Bitmap(form.Width, form.Height);
+        form.DrawToBitmap(image, new Rectangle(Point.Empty, form.Size));
+        image.Save(Path.Combine(TestContext.CurrentContext.WorkDirectory, dark ? "dark.png" : "light.png"));
+        form.ClientSize = new Size(790, 530);
+        form.PerformLayout();
+        Assert.That(form.HorizontalScroll.Visible && form.VerticalScroll.Visible);
         form.Close();
     }
 }
