@@ -7,7 +7,7 @@ void markReady();
 extern "C" int __cdecl OpenSession(DWORD pid);
 extern "C" int __cdecl ReadStats(int* output, int length);
 extern "C" int __cdecl Submit(const Command* command);
-}
+} // namespace bw2
 using namespace bw2;
 
 // No process attachment or game files. Bind only calls reached by the fixture.
@@ -17,7 +17,10 @@ static GHandMachine hand{};
 static GPlayer* __fastcall getPlayer(void*, int, int id) { return id == 0 ? &player : nullptr; }
 static GInterface* __fastcall getInterface(void*, int, int) { return &iface; }
 static int created = 0;
-static DWORD_PTR __cdecl create(void*, int, int, float, int) { ++created; return 0; }
+static DWORD_PTR __cdecl create(void*, int, int, float, int) {
+	++created;
+	return 0;
+}
 static void queue(Command cmd) { CHECK(Submit(&cmd)); }
 
 int main(int argc, char** argv) {

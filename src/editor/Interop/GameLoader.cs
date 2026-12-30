@@ -5,9 +5,11 @@ using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace Bw2.GodsTool {
+namespace Bw2.GodsTool
+{
 
-    internal static class GameLoader {
+    internal static class GameLoader
+    {
         private const string DLL_NAME = "kernel32";
         private const string LIBRARY_W = "LoadLibraryW";
 

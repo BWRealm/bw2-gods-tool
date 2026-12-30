@@ -130,7 +130,8 @@ internal sealed partial class MainForm
             if (!GameClient.Supported(selectedPath)) throw new InvalidDataException("Unsupported game build.");
             using var game = Process.Start(new ProcessStartInfo(selectedPath)
             {
-                WorkingDirectory = Path.GetDirectoryName(selectedPath), UseShellExecute = true
+                WorkingDirectory = Path.GetDirectoryName(selectedPath),
+                UseShellExecute = true
             });
             Notify("Load a land, then select Enable Cheats.");
         });

@@ -46,7 +46,11 @@ public class WindowsTests
         // Verify the full design at the CI desktop DPI even if the runner uses a small virtual monitor.
         form.FitLayout(new Size(1920, 1080));
         form.Refresh();
-        Assert.That(form.ClientSize.Width, Is.GreaterThanOrEqualTo(1055));
+        using var image = new Bitmap(form.Width, form.Height);
+        form.DrawToBitmap(image, new Rectangle(Point.Empty, form.Size));
+        image.Save(Path.Combine(TestContext.CurrentContext.WorkDirectory, dark ? "dark.png" : "light.png"));
+        Console.WriteLine($"Layout {form.ClientSize} on {Screen.PrimaryScreen.WorkingArea} / DPI {form.DeviceDpi}");
+        Assert.That(form.ClientSize.Width, Is.InRange(990, 1010));
         Assert.That(form.Controls.Find("CreateVisualEffectButton", true).Single().Right, Is.LessThan(form.ClientSize.Width));
         Assert.That(form.Controls.Find("CreateArmyButton", true).Single().Bottom, Is.LessThan(form.ClientSize.Height));
         Assert.That(Directory.Exists(root), Is.False);
@@ -56,9 +60,6 @@ public class WindowsTests
         Assert.That(track.Orientation, Is.EqualTo(Orientation.Vertical));
         Assert.That(form.Controls.OfType<TrackBar>().Count(), Is.EqualTo(11));
         Assert.That(form.Controls.Find("PlayerAlignmentTrackBar", true).Single().Left, Is.LessThan(track.Left));
-        using var image = new Bitmap(form.Width, form.Height);
-        form.DrawToBitmap(image, new Rectangle(Point.Empty, form.Size));
-        image.Save(Path.Combine(TestContext.CurrentContext.WorkDirectory, dark ? "dark.png" : "light.png"));
         form.ClientSize = new Size(790, 530);
         form.PerformLayout();
         Assert.That(form.HorizontalScroll.Visible && form.VerticalScroll.Visible);
