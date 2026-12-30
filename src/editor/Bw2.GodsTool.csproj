@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x86</PlatformTarget>
+    <UseWindowsForms>true</UseWindowsForms>
+    <OutputType>WinExe</OutputType>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <BridgeDirectory>../../build/src/native/$(Configuration)</BridgeDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Bw2.GodsTool.Tests" />
+    <Reference Include="System.Management" />
+    <EmbeddedResource Include="$(BridgeDirectory)/Bw2.GodsTool.Native.dll" LogicalName="Bw2.GodsTool.Native.dll" />
+    <EmbeddedResource Include="../../LICENSE" LogicalName="GPL.txt" />
+    <EmbeddedResource Include="../../build/Detours-LICENSE.txt" LogicalName="Detours.txt" />
+  </ItemGroup>
+</Project>

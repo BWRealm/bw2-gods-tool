@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework Condition="'$(OS)' == 'Windows_NT'">net48</TargetFramework>
+    <TargetFramework Condition="'$(OS)' != 'Windows_NT'">net8.0</TargetFramework>
+    <PlatformTarget Condition="'$(OS)' == 'Windows_NT'">x86</PlatformTarget>
+    <UseWindowsForms Condition="'$(OS)' == 'Windows_NT'">true</UseWindowsForms>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NUnitLite" Version="3.14.0" />
+    <ProjectReference Include="../../src/editor/Bw2.GodsTool.csproj" Condition="'$(OS)' == 'Windows_NT'" />
+    <Compile Include="../../src/editor/Core/*.cs" Condition="'$(OS)' != 'Windows_NT'" />
+  </ItemGroup>
+</Project>
