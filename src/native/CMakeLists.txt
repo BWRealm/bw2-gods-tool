@@ -1,8 +1,15 @@
-add_library(GameBridge SHARED dllmain.cpp runtime/creature.cpp runtime/loop.cpp
-    runtime/memory.cpp runtime/player.cpp runtime/roads.cpp runtime/session.cpp
-    runtime/shortcuts.cpp runtime/world.cpp)
+add_library(GameRuntime OBJECT runtime/creature.cpp runtime/memory.cpp runtime/player.cpp
+    runtime/roads.cpp runtime/session.cpp runtime/shortcuts.cpp runtime/world.cpp)
+target_include_directories(GameRuntime PUBLIC .)
+target_compile_options(GameRuntime PUBLIC /utf-8 /W3)
+target_link_libraries(GameRuntime PUBLIC Detours version winmm shell32)
+add_library(GameBridge SHARED dllmain.cpp runtime/loop.cpp)
 set_target_properties(GameBridge PROPERTIES OUTPUT_NAME "Bw2.GodsTool.Native")
-target_include_directories(GameBridge PRIVATE .)
-target_compile_options(GameBridge PRIVATE /utf-8 /W3)
 target_link_options(GameBridge PRIVATE /SUBSYSTEM:WINDOWS,6.01 /SECTION:.bw2,RWS)
-target_link_libraries(GameBridge PRIVATE Detours version winmm shell32)
+target_link_libraries(GameBridge PRIVATE GameRuntime)
+if(BUILD_TESTING)
+    add_executable(game_fixture ../../tests/integration/game.cpp)
+    target_include_directories(game_fixture PRIVATE ../../tests)
+    target_link_libraries(game_fixture PRIVATE GameRuntime)
+    add_test(NAME game_fixture COMMAND game_fixture)
+endif()
