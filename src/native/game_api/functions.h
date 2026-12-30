@@ -1,7 +1,7 @@
 #ifndef BW2FUNCS
 #define BW2FUNCS
 #pragma once
-#include "pch.h"
+
 
 //Path Creator
 

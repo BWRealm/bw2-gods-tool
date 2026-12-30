@@ -1,22 +1,12 @@
-// dllmain.cpp : Defines the entry point for the DLL application.
-#include "pch.h"
+#include "bridge.h"
 
-char fileName[MAX_PATH];
+static_assert(sizeof(void*) == 4, "Black & White 2 requires the Win32 ABI");
 
-BOOL APIENTRY DllMain( HMODULE hModule,
-                       DWORD  ul_reason_for_call,
-                       LPVOID lpReserved
-                     )
-{
-    if (ul_reason_for_call == DLL_PROCESS_ATTACH) {
-
-        fileName[MAX_PATH];
-        GetModuleFileNameA(NULL, fileName, sizeof(fileName));
-        if (fileSystem.GetFileProductName(fileName) == BW2productName) {
-            CloseHandle(
-                CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)MainThread, hModule, 0, NULL)
-            );
-        }
-    }
-    return TRUE;
+// Keep version queries and game setup outside the loader lock.
+BOOL WINAPI DllMain(HMODULE, DWORD reason, LPVOID) {
+	if (reason == DLL_PROCESS_ATTACH) {
+		HANDLE worker = CreateThread(nullptr, 0, bw2::initializeGame, nullptr, 0, nullptr);
+		if (worker) CloseHandle(worker);
+	}
+	return TRUE;
 }

@@ -954,10 +954,9 @@ struct GMicroClimate {
 struct GGMenuSystem {
 };
 
-static GLandAlignment* gLandAlignment;
+
 struct GLandAlignment {
-	char padding1[0x0171AA70];
-	float g_current_time;
+	inline static float* currentTime = reinterpret_cast<float*>(0x0171AA70);
 
 	inline static void(__cdecl* UpdateTime)(float hour, float minute) = (void(__cdecl*)(float hour, float minute))(0x006E3CF0);
 };
