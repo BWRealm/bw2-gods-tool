@@ -29,6 +29,11 @@ internal sealed partial class MainForm : Form
             "BWRealm", "GodsTool");
         InitializeComponent();
         DoubleBuffered = true;
+        // Decorative shadows belong behind their controls, also during PrintWindow.
+        connectionCorner.Hide();
+        twoEdgePictureBox.Hide();
+        sidePanel.Paint += (_, e) => e.Graphics.DrawImage(artwork.Get("Corner"), connectionCorner.Bounds);
+        statusPanel.Paint += (_, e) => e.Graphics.DrawImage(artwork.Get("Edge"), twoEdgePictureBox.Bounds);
         MinimumSize = new Size(600, 420);
         Text = "Black and White 2 - God's Tool";
         editorVersionLabel.Text = "v" + Application.ProductVersion.Split('+')[0];
@@ -65,6 +70,25 @@ internal sealed partial class MainForm : Form
         timer.Start();
         Poll();
         Notify("Load a land, then select Enable Cheats.");
+    }
+
+    protected override void OnLoad(EventArgs e)
+    {
+        base.OnLoad(e);
+        FitLayout(Screen.FromControl(this).WorkingArea.Size);
+        CenterToScreen();
+    }
+
+    internal void FitLayout(Size workingArea)
+    {
+        // The archived designer used 144 DPI. Measure its scaled controls after
+        // WinForms has applied the current font and DPI, including the footer.
+        AutoScrollPosition = Point.Empty;
+        var chrome = SizeFromClientSize(Size.Empty);
+        var width = Math.Max(statusPanel.Right, createVisualEffectButton.Right) + 2;
+        var height = Math.Max(sidePanel.Bottom, statusPanel.Bottom) + 2;
+        Size = new Size(Math.Min(width + chrome.Width, workingArea.Width),
+            Math.Min(height + chrome.Height, workingArea.Height));
     }
 
     protected override void OnFormClosing(FormClosingEventArgs e)

@@ -279,7 +279,7 @@ namespace Bw2.GodsTool
             // editorVersionLabel
             editorVersionLabel.AutoSize = true;
             editorVersionLabel.BackColor = System.Drawing.Color.Transparent;
-            editorVersionLabel.Location = new System.Drawing.Point(9, 980);
+            editorVersionLabel.Location = new System.Drawing.Point(210, 978);
             editorVersionLabel.Name = "EditorVersionLabel";
             editorVersionLabel.Size = new System.Drawing.Size(122, 25);
             editorVersionLabel.TabIndex = 287;
@@ -619,9 +619,9 @@ namespace Bw2.GodsTool
             // discordPicture
             discordPicture.BackColor = System.Drawing.Color.Transparent;
             discordPicture.Image = artwork.Get("Discord");
-            discordPicture.Location = new System.Drawing.Point(166, 894);
+            discordPicture.Location = new System.Drawing.Point(166, 881);
             discordPicture.Name = "DiscordPicture";
-            discordPicture.Size = new System.Drawing.Size(176, 111);
+            discordPicture.Size = new System.Drawing.Size(176, 95);
             discordPicture.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             discordPicture.TabIndex = 14;
             discordPicture.TabStop = false;
@@ -645,7 +645,7 @@ namespace Bw2.GodsTool
             // connectionLabel
             connectionLabel.AutoSize = true;
             connectionLabel.BackColor = System.Drawing.Color.Transparent;
-            connectionLabel.Location = new System.Drawing.Point(1061, 10);
+            connectionLabel.Location = new System.Drawing.Point(972, 10);
             connectionLabel.Name = "ServerConnectionLabel";
             connectionLabel.Size = new System.Drawing.Size(202, 25);
             connectionLabel.TabIndex = 292;
@@ -653,7 +653,7 @@ namespace Bw2.GodsTool
             // twoEdgePictureBox
             twoEdgePictureBox.BackColor = System.Drawing.Color.Transparent;
             twoEdgePictureBox.Image = artwork.Get("Edge");
-            twoEdgePictureBox.Location = new System.Drawing.Point(1026, 0);
+            twoEdgePictureBox.Location = new System.Drawing.Point(937, 0);
             twoEdgePictureBox.Name = "TwoEdgePictureBox";
             twoEdgePictureBox.Size = new System.Drawing.Size(270, 45);
             twoEdgePictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -748,7 +748,8 @@ namespace Bw2.GodsTool
             creatureBoredomTrackBar.Location = new System.Drawing.Point(91, 146);
             creatureBoredomTrackBar.Maximum = 100;
             creatureBoredomTrackBar.Name = "CreatureBoredomTrackBar";
-            creatureBoredomTrackBar.Size = new System.Drawing.Size(246, 69);
+            creatureBoredomTrackBar.AutoSize = false;
+            creatureBoredomTrackBar.Size = new System.Drawing.Size(246, 42);
             creatureBoredomTrackBar.TabIndex = 270;
             creatureBoredomTrackBar.TickFrequency = 25;
             // creatureBoredomCheckBox
@@ -762,7 +763,8 @@ namespace Bw2.GodsTool
             creatureAngerTrackBar.Location = new System.Drawing.Point(90, 91);
             creatureAngerTrackBar.Maximum = 100;
             creatureAngerTrackBar.Name = "CreatureAngerTrackBar";
-            creatureAngerTrackBar.Size = new System.Drawing.Size(247, 69);
+            creatureAngerTrackBar.AutoSize = false;
+            creatureAngerTrackBar.Size = new System.Drawing.Size(247, 42);
             creatureAngerTrackBar.TabIndex = 269;
             creatureAngerTrackBar.TickFrequency = 25;
             // creatureAngerCheckBox
@@ -776,7 +778,8 @@ namespace Bw2.GodsTool
             creatureFearTrackBar.Location = new System.Drawing.Point(90, 43);
             creatureFearTrackBar.Maximum = 100;
             creatureFearTrackBar.Name = "CreatureFearTrackBar";
-            creatureFearTrackBar.Size = new System.Drawing.Size(247, 69);
+            creatureFearTrackBar.AutoSize = false;
+            creatureFearTrackBar.Size = new System.Drawing.Size(247, 42);
             creatureFearTrackBar.TabIndex = 268;
             creatureFearTrackBar.TickFrequency = 25;
             // creatureFearCheckBox
@@ -1218,7 +1221,8 @@ namespace Bw2.GodsTool
             impressTrackBar.Location = new System.Drawing.Point(390, 261);
             impressTrackBar.Maximum = 100000;
             impressTrackBar.Name = "ImpressTrackBar";
-            impressTrackBar.Size = new System.Drawing.Size(380, 69);
+            impressTrackBar.AutoSize = false;
+            impressTrackBar.Size = new System.Drawing.Size(380, 42);
             impressTrackBar.TabIndex = 209;
             impressTrackBar.TickFrequency = 5000;
             // manaCheckBox
@@ -1398,7 +1402,8 @@ namespace Bw2.GodsTool
             manaTrackBar.Location = new System.Drawing.Point(390, 175);
             manaTrackBar.Maximum = 50000;
             manaTrackBar.Name = "ManaTrackBar";
-            manaTrackBar.Size = new System.Drawing.Size(380, 69);
+            manaTrackBar.AutoSize = false;
+            manaTrackBar.Size = new System.Drawing.Size(380, 42);
             manaTrackBar.SmallChange = 100;
             manaTrackBar.TabIndex = 186;
             manaTrackBar.TickFrequency = 2000;
@@ -1423,7 +1428,8 @@ namespace Bw2.GodsTool
             playerAlignmentTrackBar.Minimum = -100;
             playerAlignmentTrackBar.Name = "PlayerAlignmentTrackBar";
             playerAlignmentTrackBar.RightToLeftLayout = true;
-            playerAlignmentTrackBar.Size = new System.Drawing.Size(380, 69);
+            playerAlignmentTrackBar.AutoSize = false;
+            playerAlignmentTrackBar.Size = new System.Drawing.Size(380, 42);
             playerAlignmentTrackBar.SmallChange = 5;
             playerAlignmentTrackBar.TabIndex = 183;
             playerAlignmentTrackBar.TickFrequency = 8;
@@ -1541,14 +1547,14 @@ namespace Bw2.GodsTool
             statusPanel.Controls.Add(connectionPictureBox);
             statusPanel.Controls.Add(notificationLabel);
             statusPanel.Controls.Add(twoEdgePictureBox);
-            statusPanel.Location = new System.Drawing.Point(259, 1010);
+            statusPanel.Location = new System.Drawing.Point(348, 1010);
             statusPanel.Name = "statusPanel";
-            statusPanel.Size = new System.Drawing.Size(1324, 44);
+            statusPanel.Size = new System.Drawing.Size(1235, 44);
             statusPanel.TabIndex = 285;
             // connectionPictureBox
             connectionPictureBox.BackColor = System.Drawing.Color.Transparent;
             connectionPictureBox.Image = artwork.Get("Offline");
-            connectionPictureBox.Location = new System.Drawing.Point(1275, 0);
+            connectionPictureBox.Location = new System.Drawing.Point(1186, 0);
             connectionPictureBox.Name = "SiteConnectionPictureBox";
             connectionPictureBox.Size = new System.Drawing.Size(43, 45);
             connectionPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -1557,7 +1563,7 @@ namespace Bw2.GodsTool
             // notificationLabel
             notificationLabel.AutoSize = true;
             notificationLabel.BackColor = System.Drawing.Color.Transparent;
-            notificationLabel.Location = new System.Drawing.Point(88, 10);
+            notificationLabel.Location = new System.Drawing.Point(22, 10);
             notificationLabel.Name = "NotificationLabel";
             notificationLabel.Size = new System.Drawing.Size(150, 25);
             notificationLabel.TabIndex = 1;

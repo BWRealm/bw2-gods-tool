@@ -43,7 +43,12 @@ public class WindowsTests
         using var form = new MainForm(root, root);
         form.SetTheme(dark);
         form.Show();
+        // Verify the full design at the CI desktop DPI even if the runner uses a small virtual monitor.
+        form.FitLayout(new Size(1920, 1080));
         form.Refresh();
+        Assert.That(form.ClientSize.Width, Is.GreaterThanOrEqualTo(1055));
+        Assert.That(form.Controls.Find("CreateVisualEffectButton", true).Single().Right, Is.LessThan(form.ClientSize.Width));
+        Assert.That(form.Controls.Find("CreateArmyButton", true).Single().Bottom, Is.LessThan(form.ClientSize.Height));
         Assert.That(Directory.Exists(root), Is.False);
         Assert.That(form.Controls.Find("EnableCheatsCheckBox", true).Single().Visible, Is.True);
         Assert.That(form.Controls.Find("ArmyControlsLabel", true).Single().Visible, Is.True);
