@@ -1,4 +1,5 @@
 #include "bridge.h"
+#include <process.h>
 #include "check.h"
 
 namespace bw2 {
@@ -19,7 +20,14 @@ static int created = 0;
 static DWORD_PTR __cdecl create(void*, int, int, float, int) { ++created; return 0; }
 static void queue(Command cmd) { CHECK(Submit(&cmd)); }
 
-int main() {
+int main(int argc, char** argv) {
+	if (argc == 2 && std::string(argv[1]) == "--editor") {
+		Stats snapshot{};
+		CHECK(ReadStats(snapshot.data(), static_cast<int>(snapshot.size())));
+		CHECK(snapshot[indexOf(F::Mana)] == 123);
+		queue({F::RangedLevel, Mode::Once, 5});
+		return 0;
+	}
 	static_assert(offsetof(GPlayer, getGTown) == 115200);
 	static_assert(offsetof(GTown, getGTownCenter) == 2624);
 	static_assert(offsetof(GCreature, GCreaturePhysical) == 688);
@@ -55,6 +63,10 @@ int main() {
 	CHECK(created == 1);
 	CHECK(ReadStats(stats.data(), static_cast<int>(stats.size())));
 	CHECK(stats[indexOf(F::Technology)] == 0 && stats[indexOf(F::Mana)] == 123);
+	// A second mapping of this same test executable sees the shared section.
+	CHECK(_spawnl(_P_WAIT, argv[0], argv[0], "--editor", nullptr) == 0);
+	processTurn(game.get());
+	CHECK(game->setGlobalRangedLevel == ARMY_UNIT_TYPE_RANGED_1 + 5);
 	CHECK(OpenSession(0));
 	processTurn(game.get());
 	CHECK(!ReadStats(stats.data(), static_cast<int>(stats.size())));
