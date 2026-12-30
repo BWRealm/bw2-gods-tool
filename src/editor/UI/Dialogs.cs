@@ -32,7 +32,7 @@ internal sealed partial class MainForm
             StartPosition = FormStartPosition.CenterParent };
         window.Controls.Add(new PictureBox { Image = artwork.Get("Shortcuts"), SizeMode = PictureBoxSizeMode.Zoom,
             Dock = DockStyle.Fill, BackColor = Color.FromArgb(222, 230, 239) });
-        window.Controls.Add(new Label { Text = "Use the number row while the game has focus.", Dock = DockStyle.Bottom,
+        window.Controls.Add(new Label { Text = "Use the number row or keypad while the game has focus.", Dock = DockStyle.Bottom,
             Height = 28, TextAlign = ContentAlignment.MiddleCenter });
         window.ShowDialog(this);
     }

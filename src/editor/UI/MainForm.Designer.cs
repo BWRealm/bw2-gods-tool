@@ -1909,4 +1909,3 @@ namespace Bw2.GodsTool
         private System.Windows.Forms.Label editorVersionLabel;
     }
 }
-

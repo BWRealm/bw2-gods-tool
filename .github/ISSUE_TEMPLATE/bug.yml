@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a crash or unexpected behavior
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Editor version, Windows version, game and Fan Patch versions
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Mention the land, active options and last action. Remove private paths. Do not attach game files, dumps or saves.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Expected and actual result
+      description: Specify whether the editor or the game exited.
+    validations:
+      required: true

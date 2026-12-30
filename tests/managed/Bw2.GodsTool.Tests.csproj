@@ -7,6 +7,7 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="../../src/native/core/protocol.h" LogicalName="protocol.h" />
     <PackageReference Include="NUnitLite" Version="3.14.0" />
     <ProjectReference Include="../../src/editor/Bw2.GodsTool.csproj" Condition="'$(OS)' == 'Windows_NT'" />
     <Compile Include="../../src/editor/Core/*.cs" Condition="'$(OS)' != 'Windows_NT'" />

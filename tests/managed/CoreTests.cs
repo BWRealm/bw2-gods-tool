@@ -1,5 +1,7 @@
 using System;
 using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
 using NUnitLite;
 
@@ -14,6 +16,29 @@ internal class Program
 [TestFixture]
 public class CoreTests
 {
+    [TestCase(typeof(Feature))]
+    [TestCase(typeof(Mode))]
+    public void NativeAndManagedWireIdsMatch(Type type)
+    {
+        using var reader = new StreamReader(typeof(CoreTests).Assembly.GetManifestResourceStream("protocol.h")!);
+        var body = Regex.Match(reader.ReadToEnd(), @"enum class " + type.Name + @"\s*:\s*int32_t\s*\{([^}]+)\}").Groups[1].Value;
+        var native = body.Split(',').Select(name => name.Trim()).ToArray();
+        Assert.That(native, Is.EqualTo(Enum.GetNames(type)));
+        for (int i = 0; i < native.Length; ++i)
+            Assert.That(Convert.ToInt32(Enum.Parse(type, native[i])), Is.EqualTo(i));
+    }
+
+    [Test]
+    public void CatalogIdsStayInBounds()
+    {
+        Assert.That(Catalog.Buildings.Length, Is.EqualTo(175));
+        Assert.That(Catalog.Villagers.Length, Is.EqualTo(79));
+        Assert.That(Catalog.Effects.Length, Is.EqualTo(484));
+        Assert.That(Catalog.Creatures.Length, Is.EqualTo(9));
+        Assert.That(Catalog.Animations.Length, Is.EqualTo(307));
+        Assert.That(Catalog.Actions.Length, Is.EqualTo(298));
+    }
+
     [TestCase("A B", "L\"_A_0020_B\"")]
     [TestCase("A_2", "L\"_A___2\"")]
     [TestCase("0020", "L\"_0_0_2_0\"")]
@@ -78,6 +103,18 @@ public class SettingsIntegrationTests
         Assert.That(settings.Profiles(), Is.Empty);
         Assert.That(settings.Value("ScreenW"), Is.Empty);
         Assert.That(Directory.Exists(root), Is.False);
+    }
+
+    [Test]
+    public void RefuseToOverwriteNewerSettings()
+    {
+        Directory.CreateDirectory(root);
+        var path = Path.Combine(root, "Settings.ini");
+        File.WriteAllText(path, "ScreenW=800");
+        var settings = new GameSettings(root);
+        File.WriteAllText(path, "ScreenW=1920");
+        Assert.Throws<IOException>(() => settings.Save(null, 1280, 720));
+        Assert.That(File.ReadAllText(path), Is.EqualTo("ScreenW=1920"));
     }
 
     [TestCase("[Settings]\r\nScreenW=800\r\nOther=keep\r\n[Other]\r\nScreenW=99\r\n")]

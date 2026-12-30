@@ -10,6 +10,7 @@ struct Channel {
 	DWORD ready;
 	uint64_t heartbeat;
 	uint64_t lastFrame;
+	bool expired;
 	Session session;
 };
 __declspec(allocate(".bw2")) Channel channel{};
@@ -48,6 +49,7 @@ API OpenSession(DWORD pid) {
 	if (!lock || (pid && pid != channel.ready)) return 0;
 	channel.session.open(pid);
 	channel.lastFrame = 0;
+	channel.expired = false;
 	channel.heartbeat = GetTickCount64();
 	return 1;
 }
@@ -59,7 +61,8 @@ API Submit(const Command* command) {
 
 API ReadStats(int* output, int length) {
 	Guard lock(32);
-	if (!lock || !output || length != featureCount || !channel.session.pid) return 0;
+	if (!lock || !output || length != featureCount) return 0;
+	if (!channel.session.pid) return channel.expired ? -1 : 0;
 	channel.heartbeat = GetTickCount64();
 	if (!channel.lastFrame || channel.heartbeat - channel.lastFrame > 1500) return 0;
 	std::copy(channel.session.stats.begin(), channel.session.stats.end(), output);
@@ -79,24 +82,28 @@ void processTurn(GGame* game) {
 		Guard lock;
 		if (!lock) return;
 		auto& session = channel.session;
-		if (session.pid == GetCurrentProcessId() && GetTickCount64() - channel.heartbeat > 5000)
+		const DWORD pid = GetCurrentProcessId();
+		if (session.pid == pid && GetTickCount64() - channel.heartbeat > 5000) {
 			session.open(0);
-		active = session.pid == GetCurrentProcessId();
-		if (active && previous == session.generation && game && !game->quitTheGame)
-			session.transfer(GetCurrentProcessId(), frame);
-		else if (active && previous == session.generation)
-			return;
-		else if (active && previous == 0)
-			session.transfer(GetCurrentProcessId(), frame);
-		else if (active)
-			active = false; // Undo the previous session before accepting a new one.
+			channel.expired = true;
+		}
+		// A reconnect may arrive before a turn observed the disconnect.
+		// Release old holds first, leaving the new commands in the queue.
+		active = session.pid == pid && (!previous || previous == session.generation);
+		if (active) {
+			if (!game || game->quitTheGame) return;
+			session.transfer(pid, frame);
+		}
 	}
 	if (!active) {
-		if (previous) resetPlayer(frame);
-		frame = {};
+		if (previous) {
+			if (game && !game->quitTheGame && frame[F::Influence].active())
+				GGame::SetDebugGathering(game, false);
+			resetPlayer(frame);
+			frame = {};
+		}
 		return;
 	}
-	if (!game || game->quitTheGame) return;
 	auto* player = GGame::GetPlayer(game, 0);
 	if (!player) {
 		frame.finish();

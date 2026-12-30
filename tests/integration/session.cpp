@@ -24,7 +24,11 @@ int main() {
 	CHECK(game[F::MeleeLevel].value == 7);
 	CHECK(game[F::Rotate].active() && !game[F::Anger].active());
 	CHECK(game[F::Boredom].active());
+	game[F::Windowed] = {F::Windowed, M::Once, 1};
 	game.finish();
+	// Keyboard shortcuts cycle from the last selection without applying it twice.
+	CHECK(!game[F::Windowed].active());
+	CHECK(game[F::Windowed].value == 1);
 	CHECK(ui.transfer(42, game));
 	CHECK(!game[F::Spawn].active() && !game[F::Effect].active());
 	CHECK(game[F::Rotate].active() && game[F::Boredom].active());

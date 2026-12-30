@@ -165,7 +165,7 @@ struct Frame {
 	Command& operator[](Feature id) { return controls[indexOf(id)]; }
 	void finish() {
 		for (auto& slot : controls)
-			if (slot.mode != Mode::Hold) slot = {};
+			if (slot.mode != Mode::Hold) slot.mode = Mode::Empty;
 	}
 };
 

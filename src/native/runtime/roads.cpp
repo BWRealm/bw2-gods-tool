@@ -6,7 +6,7 @@
 loc* streetMouseLoc;
 DWORD StreetFormatTick_Orig;
 void*(__cdecl* bw2Alloc)(int size);
-void(__thiscall* bw2EnlargeLocDequeue)(void* thisPtr, int somethingUsually1SoPutThatInHerePls);
+void(__thiscall* bw2EnlargeLocDequeue)(void* thisPtr, int amount);
 float(__stdcall* bw2GetLocationY)(float x, float y);
 
 __declspec(naked) void StreetFormatTickAsm() {
@@ -60,18 +60,13 @@ struct loc {
 		z = nz;
 	}
 
-	static loc* alloc() {
-		return (loc*)(*bw2Alloc)(
-		    0xC); // native all purpose alloc function i believe, but this is how the game allocs locs
-	}
+	static loc* alloc() { return static_cast<loc*>(bw2Alloc(sizeof(loc))); }
 };
 
-// more like locDequeue. actually a part of a larger struct (+0x100 offset), but we dont need any of that.
-// should be used as a ring buffer, but im too lazy for that, so i just make it larger when i need.
-// i dont even know why this is a dequeue. its not like you can delete from the beginning of your street.
+// Game-owned circular buffer in the road builder at offset 0x100.
 struct alignas(8) locList {
 	long unknown;
-	loc** arr; // pointer to array of loc pointers. gureat.
+	loc** arr;
 	long arrSize;
 	long arrStart;
 	long arrN; // the first 5 seem to always be the same, the 6th is the first different one
@@ -112,7 +107,7 @@ struct alignas(8) locList {
 		if (!std::isfinite(dist) || dist < 0.001f || dist > 8192) return;
 		vec = vec / dist;
 
-		for (float step = 0; step < dist; step += MAX_DISTANCE) {
+		for (float step = MAX_DISTANCE; step < dist; step += MAX_DISTANCE) {
 			loc filler = last + vec * step;
 			if (!forceAdd(filler)) return;
 		}
@@ -123,10 +118,7 @@ struct alignas(8) locList {
 		if (arrN > n) arrN = n;
 	}
 
-	void enlarge(int n) {
-		(*bw2EnlargeLocDequeue)(this, 1); // i dont know what the 1 stands for. bit they allways call it with
-		                                  // 1
-	}
+	void enlarge(int n) { bw2EnlargeLocDequeue(this, n); }
 };
 
 enum Mode {
@@ -162,8 +154,7 @@ void modV(locList* list, loc mouseEnd, bool mirror, bool side, float data) {
 
 	list->shave();
 
-	// math is hard, yo
-	// height of a triangle with 45° sides is conveniently g/2, so we only have to rotate the halfVec
+	// Rotating the half vector by 90 degrees produces the point of the V.
 
 	halfVec.rotate2D((float)(side ? 90.0_deg : -90.0_deg));
 	loc resultLoc = midLoc + halfVec;
@@ -226,8 +217,8 @@ void modHalfCircle(locList* list, loc mouseEnd, bool mirror, bool side, float da
 	constexpr float RESOLUTION = 1.5f;
 
 	float r = halfVec.len2d();
-	float umfang = (float)(r * M_PI); // 2*r*pi / 2 cause half circle = r*pi
-	int N = (int)(umfang / RESOLUTION);
+	float arcLength = (float)(r * M_PI); // 2*r*pi / 2 cause half circle = r*pi
+	int N = (int)(arcLength / RESOLUTION);
 
 	for (int i = 0; i < N; i++) {
 		float rad = (float)(angle + M_PI * (side ? i : -i) / N);
@@ -311,7 +302,6 @@ bool __stdcall StreetMod(locList* list, loc* mouseLoc) {
 	} else {
 		currData = 0;
 	}
-	// return true;
 
 	if (noChange && list->arr && bw2::roadReady(list->arrSize, list->arrStart, list->arrN) &&
 	    (*list)[list->arrN - 1])

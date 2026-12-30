@@ -80,7 +80,13 @@ internal sealed class GameClient : IDisposable
         finally { if (game != target) target.Dispose(); }
     }
 
-    public bool Read() => Connected && NativeBridge.ReadStats(Stats, Stats.Length) == 1;
+    public bool Read()
+    {
+        if (!Connected) return false;
+        int result = NativeBridge.ReadStats(Stats, Stats.Length);
+        if (result < 0) Disconnect();
+        return result == 1;
+    }
     public bool Send(Command command) => Connected && NativeBridge.Submit(in command) == 1;
 
     public void Disconnect()

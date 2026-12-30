@@ -24,9 +24,16 @@ try {
     Copy-Item "dist/$exe" $smoke
     $editor = Start-Process -FilePath "$smoke/$exe" -WorkingDirectory $smoke -PassThru
     try {
-        if (!$editor.WaitForInputIdle(15000)) { throw 'Editor failed startup.' }
-        $editor.Refresh()
-        if ($editor.HasExited -or $editor.MainWindowTitle -notlike "*God's Tool*") { throw 'Main window unavailable.' }
+        # WaitForInputIdle can fire before WinForms creates the main window.
+        $deadline = [DateTime]::UtcNow.AddSeconds(20)
+        do {
+            Start-Sleep -Milliseconds 200
+            $editor.Refresh()
+            if ($editor.HasExited) { throw "Editor exited during startup ($($editor.ExitCode))." }
+            if ($editor.MainWindowTitle -like "*God's Tool*") { break }
+            if ([DateTime]::UtcNow -gt $deadline) { throw "Unexpected window '$($editor.MainWindowTitle)'." }
+        } while ($true)
+        Write-Host "Found $($editor.MainWindowTitle)"
         if (!$editor.CloseMainWindow() -or !$editor.WaitForExit(10000) -or $editor.ExitCode -ne 0) {
             throw 'Editor did not exit cleanly.'
         }
