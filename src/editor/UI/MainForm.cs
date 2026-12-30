@@ -28,18 +28,6 @@ internal sealed partial class MainForm : Form
         localRoot = userRoot ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "BWRealm", "GodsTool");
         InitializeComponent();
-        // Recover margin space at 1024x768 without shrinking text or slider travel.
-        int Pixel(int designUnits) => (int)Math.Round(designUnits * sidePanel.Width / 348.0);
-        foreach (Control c in Controls)
-        {
-            if (c == sidePanel || c == statusPanel || c == gameControlsLabel) continue;
-            if (c.Left >= Pixel(930)) c.Left -= Pixel(68);
-            else if (c.Left >= Pixel(370)) c.Left -= Pixel(24);
-        }
-        statusPanel.Width = Pixel(1146);
-        connectionLabel.Left -= Pixel(89);
-        connectionPictureBox.Left -= Pixel(89);
-        twoEdgePictureBox.Left -= Pixel(89);
         DoubleBuffered = true;
         // Decorative shadows belong behind their controls, also during PrintWindow.
         connectionCorner.Hide();
@@ -87,12 +75,7 @@ internal sealed partial class MainForm : Form
     protected override void OnLoad(EventArgs e)
     {
         base.OnLoad(e);
-        FitLayout(Screen.FromControl(this).WorkingArea.Size);
-        CenterToScreen();
-    }
-
-    internal void FitLayout(Size workingArea)
-    {
+        var workingArea = Screen.FromControl(this).WorkingArea.Size;
         // The archived designer used 144 DPI. Measure its scaled controls after
         // WinForms has applied the current font and DPI, including the footer.
         AutoScrollPosition = Point.Empty;
@@ -103,6 +86,7 @@ internal sealed partial class MainForm : Form
         Size = new Size(Math.Min(width + chrome.Width, workingArea.Width),
             Math.Min(height + chrome.Height, workingArea.Height));
         AutoScroll = true;
+        CenterToScreen();
     }
 
     protected override void OnFormClosing(FormClosingEventArgs e)
@@ -137,6 +121,7 @@ internal sealed partial class MainForm : Form
         foreach (var picture in new[] { advisorsPictureBox, websitePicture, discordPicture, youtubePicture })
             picture.Cursor = Cursors.Hand;
         hints.SetToolTip(advisorsPictureBox, "Hotkey map");
+        hints.SetToolTip(abodeRotateDeleteCheckedListBox, "Rotate or delete the abode under the hand until unchecked.");
         debugModeCheckBox.Click += (_, _) => ToggleDiagnostics();
     }
 
