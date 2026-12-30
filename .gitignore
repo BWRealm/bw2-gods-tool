@@ -1,0 +1,12 @@
+/build*/
+/dist/
+/artifacts/
+.vs/
+.idea/
+bin/
+obj/
+*.user
+*.suo
+*.pdb
+*.dmp
+.DS_Store
