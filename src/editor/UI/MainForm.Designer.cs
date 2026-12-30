@@ -117,15 +117,15 @@ namespace Bw2.GodsTool
             armyTypeComboBox = new System.Windows.Forms.ComboBox();
             createArmyLabel = new System.Windows.Forms.Label();
             entityControlsLabel = new System.Windows.Forms.Label();
-            label11 = new System.Windows.Forms.Label();
+            creatureEnergyPlusLabel = new System.Windows.Forms.Label();
             creatureEnergyCheckBox = new System.Windows.Forms.CheckBox();
             creatureEnergyLabel = new System.Windows.Forms.Label();
             creatureEnergyTrackBar = new System.Windows.Forms.TrackBar();
             creatureHealthLabel = new System.Windows.Forms.Label();
-            label2 = new System.Windows.Forms.Label();
+            creatureHealthPlusLabel = new System.Windows.Forms.Label();
             creatureHealthCheckBox = new System.Windows.Forms.CheckBox();
             creatureHealthTrackBar = new System.Windows.Forms.TrackBar();
-            label10 = new System.Windows.Forms.Label();
+            creatureAgePlusLabel = new System.Windows.Forms.Label();
             creatureAgeCheckBox = new System.Windows.Forms.CheckBox();
             creatureAgeLabel = new System.Windows.Forms.Label();
             creatureAgeTrackBar = new System.Windows.Forms.TrackBar();
@@ -144,14 +144,14 @@ namespace Bw2.GodsTool
             tributeDecrementButton = new System.Windows.Forms.Button();
             influenceCheckBox = new System.Windows.Forms.CheckBox();
             birthCheckBox = new System.Windows.Forms.CheckBox();
-            label9 = new System.Windows.Forms.Label();
-            label8 = new System.Windows.Forms.Label();
-            label7 = new System.Windows.Forms.Label();
-            label6 = new System.Windows.Forms.Label();
-            label5 = new System.Windows.Forms.Label();
-            label4 = new System.Windows.Forms.Label();
-            label3 = new System.Windows.Forms.Label();
-            positiveLabel = new System.Windows.Forms.Label();
+            impressivenessPlusLabel = new System.Windows.Forms.Label();
+            manaPlusLabel = new System.Windows.Forms.Label();
+            playerAlignmentPlusLabel = new System.Windows.Forms.Label();
+            creatureHairPlusLabel = new System.Windows.Forms.Label();
+            creatureFatnessPlusLabel = new System.Windows.Forms.Label();
+            creatureMusclePlusLabel = new System.Windows.Forms.Label();
+            creatureSizePlusLabel = new System.Windows.Forms.Label();
+            creatureAlignmentPlusLabel = new System.Windows.Forms.Label();
             impressCheckBox = new System.Windows.Forms.CheckBox();
             impressLabel = new System.Windows.Forms.Label();
             impressTrackBar = new System.Windows.Forms.TrackBar();
@@ -934,13 +934,13 @@ namespace Bw2.GodsTool
             entityControlsLabel.Size = new System.Drawing.Size(153, 30);
             entityControlsLabel.TabIndex = 247;
             entityControlsLabel.Text = "Entity Controls";
-            // label11
-            label11.AutoSize = true;
-            label11.Location = new System.Drawing.Point(978, 335);
-            label11.Name = "label11";
-            label11.Size = new System.Drawing.Size(24, 25);
-            label11.TabIndex = 246;
-            label11.Text = "+";
+            // creatureEnergyPlusLabel
+            creatureEnergyPlusLabel.AutoSize = true;
+            creatureEnergyPlusLabel.Location = new System.Drawing.Point(978, 335);
+            creatureEnergyPlusLabel.Name = "CreatureEnergyPlusLabel";
+            creatureEnergyPlusLabel.Size = new System.Drawing.Size(24, 25);
+            creatureEnergyPlusLabel.TabIndex = 246;
+            creatureEnergyPlusLabel.Text = "+";
             // creatureEnergyCheckBox
             creatureEnergyCheckBox.AutoSize = true;
             creatureEnergyCheckBox.Location = new System.Drawing.Point(1008, 320);
@@ -972,13 +972,13 @@ namespace Bw2.GodsTool
             creatureHealthLabel.TabIndex = 242;
             creatureHealthLabel.Text = "Health";
             creatureHealthLabel.UseCompatibleTextRendering = true;
-            // label2
-            label2.AutoSize = true;
-            label2.Location = new System.Drawing.Point(878, 335);
-            label2.Name = "label2";
-            label2.Size = new System.Drawing.Size(24, 25);
-            label2.TabIndex = 241;
-            label2.Text = "+";
+            // creatureHealthPlusLabel
+            creatureHealthPlusLabel.AutoSize = true;
+            creatureHealthPlusLabel.Location = new System.Drawing.Point(878, 335);
+            creatureHealthPlusLabel.Name = "CreatureHealthPlusLabel";
+            creatureHealthPlusLabel.Size = new System.Drawing.Size(24, 25);
+            creatureHealthPlusLabel.TabIndex = 241;
+            creatureHealthPlusLabel.Text = "+";
             // creatureHealthCheckBox
             creatureHealthCheckBox.AutoSize = true;
             creatureHealthCheckBox.Location = new System.Drawing.Point(908, 320);
@@ -995,13 +995,13 @@ namespace Bw2.GodsTool
             creatureHealthTrackBar.SmallChange = 5;
             creatureHealthTrackBar.TabIndex = 239;
             creatureHealthTrackBar.TickFrequency = 25;
-            // label10
-            label10.AutoSize = true;
-            label10.Location = new System.Drawing.Point(1378, 83);
-            label10.Name = "label10";
-            label10.Size = new System.Drawing.Size(24, 25);
-            label10.TabIndex = 238;
-            label10.Text = "+";
+            // creatureAgePlusLabel
+            creatureAgePlusLabel.AutoSize = true;
+            creatureAgePlusLabel.Location = new System.Drawing.Point(1378, 83);
+            creatureAgePlusLabel.Name = "CreatureAgePlusLabel";
+            creatureAgePlusLabel.Size = new System.Drawing.Size(24, 25);
+            creatureAgePlusLabel.TabIndex = 238;
+            creatureAgePlusLabel.Text = "+";
             // creatureAgeCheckBox
             creatureAgeCheckBox.AutoSize = true;
             creatureAgeCheckBox.Location = new System.Drawing.Point(1408, 65);
@@ -1141,62 +1141,62 @@ namespace Bw2.GodsTool
             birthCheckBox.TabIndex = 220;
             birthCheckBox.Text = "Constant Birth";
             birthCheckBox.UseVisualStyleBackColor = true;
-            // label9
-            label9.AutoSize = true;
-            label9.Location = new System.Drawing.Point(722, 225);
-            label9.Name = "label9";
-            label9.Size = new System.Drawing.Size(24, 25);
-            label9.TabIndex = 219;
-            label9.Text = "+";
-            // label8
-            label8.AutoSize = true;
-            label8.Location = new System.Drawing.Point(722, 138);
-            label8.Name = "label8";
-            label8.Size = new System.Drawing.Size(24, 25);
-            label8.TabIndex = 218;
-            label8.Text = "+";
-            // label7
-            label7.AutoSize = true;
-            label7.Location = new System.Drawing.Point(722, 62);
-            label7.Name = "label7";
-            label7.Size = new System.Drawing.Size(24, 25);
-            label7.TabIndex = 217;
-            label7.Text = "+";
-            // label6
-            label6.AutoSize = true;
-            label6.Location = new System.Drawing.Point(1278, 83);
-            label6.Name = "label6";
-            label6.Size = new System.Drawing.Size(24, 25);
-            label6.TabIndex = 216;
-            label6.Text = "+";
-            // label5
-            label5.AutoSize = true;
-            label5.Location = new System.Drawing.Point(1178, 83);
-            label5.Name = "label5";
-            label5.Size = new System.Drawing.Size(24, 25);
-            label5.TabIndex = 215;
-            label5.Text = "+";
-            // label4
-            label4.AutoSize = true;
-            label4.Location = new System.Drawing.Point(1078, 83);
-            label4.Name = "label4";
-            label4.Size = new System.Drawing.Size(24, 25);
-            label4.TabIndex = 214;
-            label4.Text = "+";
-            // label3
-            label3.AutoSize = true;
-            label3.Location = new System.Drawing.Point(978, 83);
-            label3.Name = "label3";
-            label3.Size = new System.Drawing.Size(24, 25);
-            label3.TabIndex = 213;
-            label3.Text = "+";
-            // positiveLabel
-            positiveLabel.AutoSize = true;
-            positiveLabel.Location = new System.Drawing.Point(878, 83);
-            positiveLabel.Name = "PositiveLabel";
-            positiveLabel.Size = new System.Drawing.Size(24, 25);
-            positiveLabel.TabIndex = 212;
-            positiveLabel.Text = "+";
+            // impressivenessPlusLabel
+            impressivenessPlusLabel.AutoSize = true;
+            impressivenessPlusLabel.Location = new System.Drawing.Point(722, 225);
+            impressivenessPlusLabel.Name = "ImpressivenessPlusLabel";
+            impressivenessPlusLabel.Size = new System.Drawing.Size(24, 25);
+            impressivenessPlusLabel.TabIndex = 219;
+            impressivenessPlusLabel.Text = "+";
+            // manaPlusLabel
+            manaPlusLabel.AutoSize = true;
+            manaPlusLabel.Location = new System.Drawing.Point(722, 138);
+            manaPlusLabel.Name = "ManaPlusLabel";
+            manaPlusLabel.Size = new System.Drawing.Size(24, 25);
+            manaPlusLabel.TabIndex = 218;
+            manaPlusLabel.Text = "+";
+            // playerAlignmentPlusLabel
+            playerAlignmentPlusLabel.AutoSize = true;
+            playerAlignmentPlusLabel.Location = new System.Drawing.Point(722, 62);
+            playerAlignmentPlusLabel.Name = "PlayerAlignmentPlusLabel";
+            playerAlignmentPlusLabel.Size = new System.Drawing.Size(24, 25);
+            playerAlignmentPlusLabel.TabIndex = 217;
+            playerAlignmentPlusLabel.Text = "+";
+            // creatureHairPlusLabel
+            creatureHairPlusLabel.AutoSize = true;
+            creatureHairPlusLabel.Location = new System.Drawing.Point(1278, 83);
+            creatureHairPlusLabel.Name = "CreatureHairPlusLabel";
+            creatureHairPlusLabel.Size = new System.Drawing.Size(24, 25);
+            creatureHairPlusLabel.TabIndex = 216;
+            creatureHairPlusLabel.Text = "+";
+            // creatureFatnessPlusLabel
+            creatureFatnessPlusLabel.AutoSize = true;
+            creatureFatnessPlusLabel.Location = new System.Drawing.Point(1178, 83);
+            creatureFatnessPlusLabel.Name = "CreatureFatnessPlusLabel";
+            creatureFatnessPlusLabel.Size = new System.Drawing.Size(24, 25);
+            creatureFatnessPlusLabel.TabIndex = 215;
+            creatureFatnessPlusLabel.Text = "+";
+            // creatureMusclePlusLabel
+            creatureMusclePlusLabel.AutoSize = true;
+            creatureMusclePlusLabel.Location = new System.Drawing.Point(1078, 83);
+            creatureMusclePlusLabel.Name = "CreatureMusclePlusLabel";
+            creatureMusclePlusLabel.Size = new System.Drawing.Size(24, 25);
+            creatureMusclePlusLabel.TabIndex = 214;
+            creatureMusclePlusLabel.Text = "+";
+            // creatureSizePlusLabel
+            creatureSizePlusLabel.AutoSize = true;
+            creatureSizePlusLabel.Location = new System.Drawing.Point(978, 83);
+            creatureSizePlusLabel.Name = "CreatureSizePlusLabel";
+            creatureSizePlusLabel.Size = new System.Drawing.Size(24, 25);
+            creatureSizePlusLabel.TabIndex = 213;
+            creatureSizePlusLabel.Text = "+";
+            // creatureAlignmentPlusLabel
+            creatureAlignmentPlusLabel.AutoSize = true;
+            creatureAlignmentPlusLabel.Location = new System.Drawing.Point(878, 83);
+            creatureAlignmentPlusLabel.Name = "CreatureAlignmentPlusLabel";
+            creatureAlignmentPlusLabel.Size = new System.Drawing.Size(24, 25);
+            creatureAlignmentPlusLabel.TabIndex = 212;
+            creatureAlignmentPlusLabel.Text = "+";
             // impressCheckBox
             impressCheckBox.AutoSize = true;
             impressCheckBox.Location = new System.Drawing.Point(752, 249);
@@ -1480,6 +1480,7 @@ namespace Bw2.GodsTool
             abodeRotateDeleteCheckedListBox.BackColor = System.Drawing.Color.Gainsboro;
             abodeRotateDeleteCheckedListBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             abodeRotateDeleteCheckedListBox.CheckOnClick = true;
+            abodeRotateDeleteCheckedListBox.IntegralHeight = false;
             abodeRotateDeleteCheckedListBox.FormattingEnabled = true;
             abodeRotateDeleteCheckedListBox.Items.AddRange(new object[] { "Rotate under hand", "Delete under hand" });
             abodeRotateDeleteCheckedListBox.Location = new System.Drawing.Point(890, 698);
@@ -1619,15 +1620,15 @@ namespace Bw2.GodsTool
             Controls.Add(armyTypeComboBox);
             Controls.Add(createArmyLabel);
             Controls.Add(entityControlsLabel);
-            Controls.Add(label11);
+            Controls.Add(creatureEnergyPlusLabel);
             Controls.Add(creatureEnergyCheckBox);
             Controls.Add(creatureEnergyLabel);
             Controls.Add(creatureEnergyTrackBar);
             Controls.Add(creatureHealthLabel);
-            Controls.Add(label2);
+            Controls.Add(creatureHealthPlusLabel);
             Controls.Add(creatureHealthCheckBox);
             Controls.Add(creatureHealthTrackBar);
-            Controls.Add(label10);
+            Controls.Add(creatureAgePlusLabel);
             Controls.Add(creatureAgeCheckBox);
             Controls.Add(creatureAgeLabel);
             Controls.Add(creatureAgeTrackBar);
@@ -1646,14 +1647,14 @@ namespace Bw2.GodsTool
             Controls.Add(tributeDecrementButton);
             Controls.Add(influenceCheckBox);
             Controls.Add(birthCheckBox);
-            Controls.Add(label9);
-            Controls.Add(label8);
-            Controls.Add(label7);
-            Controls.Add(label6);
-            Controls.Add(label5);
-            Controls.Add(label4);
-            Controls.Add(label3);
-            Controls.Add(positiveLabel);
+            Controls.Add(impressivenessPlusLabel);
+            Controls.Add(manaPlusLabel);
+            Controls.Add(playerAlignmentPlusLabel);
+            Controls.Add(creatureHairPlusLabel);
+            Controls.Add(creatureFatnessPlusLabel);
+            Controls.Add(creatureMusclePlusLabel);
+            Controls.Add(creatureSizePlusLabel);
+            Controls.Add(creatureAlignmentPlusLabel);
             Controls.Add(impressCheckBox);
             Controls.Add(impressLabel);
             Controls.Add(impressTrackBar);
@@ -1796,15 +1797,15 @@ namespace Bw2.GodsTool
         private System.Windows.Forms.ComboBox armyTypeComboBox;
         private System.Windows.Forms.Label createArmyLabel;
         private System.Windows.Forms.Label entityControlsLabel;
-        private System.Windows.Forms.Label label11;
+        private System.Windows.Forms.Label creatureEnergyPlusLabel;
         private System.Windows.Forms.CheckBox creatureEnergyCheckBox;
         private System.Windows.Forms.Label creatureEnergyLabel;
         private System.Windows.Forms.TrackBar creatureEnergyTrackBar;
         private System.Windows.Forms.Label creatureHealthLabel;
-        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label creatureHealthPlusLabel;
         private System.Windows.Forms.CheckBox creatureHealthCheckBox;
         private System.Windows.Forms.TrackBar creatureHealthTrackBar;
-        private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.Label creatureAgePlusLabel;
         private System.Windows.Forms.CheckBox creatureAgeCheckBox;
         private System.Windows.Forms.Label creatureAgeLabel;
         private System.Windows.Forms.TrackBar creatureAgeTrackBar;
@@ -1823,14 +1824,14 @@ namespace Bw2.GodsTool
         private System.Windows.Forms.Button tributeDecrementButton;
         private System.Windows.Forms.CheckBox influenceCheckBox;
         private System.Windows.Forms.CheckBox birthCheckBox;
-        private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label positiveLabel;
+        private System.Windows.Forms.Label impressivenessPlusLabel;
+        private System.Windows.Forms.Label manaPlusLabel;
+        private System.Windows.Forms.Label playerAlignmentPlusLabel;
+        private System.Windows.Forms.Label creatureHairPlusLabel;
+        private System.Windows.Forms.Label creatureFatnessPlusLabel;
+        private System.Windows.Forms.Label creatureMusclePlusLabel;
+        private System.Windows.Forms.Label creatureSizePlusLabel;
+        private System.Windows.Forms.Label creatureAlignmentPlusLabel;
         private System.Windows.Forms.CheckBox impressCheckBox;
         private System.Windows.Forms.Label impressLabel;
         private System.Windows.Forms.TrackBar impressTrackBar;

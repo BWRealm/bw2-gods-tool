@@ -321,7 +321,7 @@ void bw2::setRoads(bool enabled) {
 	bw2EnlargeLocDequeue = reinterpret_cast<decltype(bw2EnlargeLocDequeue)>(base + 0x1FF400);
 	bw2GetLocationY = reinterpret_cast<decltype(bw2GetLocationY)>(base + 0x5F3050);
 	if (enabled)
-		assm::RedirectCall(0x1DE92A, &StreetFormatTick_Orig, &StreetFormatTickAsm);
+		gameMemory::redirectCall(0x1DE92A, &StreetFormatTick_Orig, &StreetFormatTickAsm);
 	else if (StreetFormatTick_Orig)
-		assm::RedirectCall(0x1DE92A, nullptr, reinterpret_cast<void*>(StreetFormatTick_Orig));
+		gameMemory::redirectCall(0x1DE92A, nullptr, reinterpret_cast<void*>(StreetFormatTick_Orig));
 }

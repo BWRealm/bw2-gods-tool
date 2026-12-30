@@ -1,17 +1,17 @@
 #pragma once
 
-namespace assm {
-struct MemRights {
+namespace gameMemory {
+struct ScopedPageProtection {
 	LPVOID addr;
 	DWORD size;
 	DWORD old;
-	BOOL suc;
+	BOOL acquired;
 
-	MemRights(DWORD addr, DWORD size) : addr((LPVOID)addr), size(size) {
-		suc = VirtualProtect((LPVOID)addr, size, PAGE_EXECUTE_READWRITE, &old);
+	ScopedPageProtection(DWORD addr, DWORD size) : addr((LPVOID)addr), size(size) {
+		acquired = VirtualProtect((LPVOID)addr, size, PAGE_EXECUTE_READWRITE, &old);
 	}
-	~MemRights() {
-		if (suc == TRUE) {
+	~ScopedPageProtection() {
+		if (acquired == TRUE) {
 			DWORD ignored;
 			VirtualProtect(addr, size, old, &ignored);
 			FlushInstructionCache(GetCurrentProcess(), addr, size);
@@ -19,13 +19,8 @@ struct MemRights {
 	}
 };
 
-void __cdecl Patch_(DWORD address, const char* bytes, int size);
+void __cdecl writeBytes(DWORD address, const char* bytes, int size);
 
-bool RedirectCall(DWORD addrOffset, DWORD* _Out_ oldCall, void* newCall, bool force = false);
-} // namespace assm
-
-class FileSystem {
-  public:
-	std::string __thiscall GetFileProductName(char* FileName);
-};
-extern FileSystem fileSystem;
+bool redirectCall(DWORD addrOffset, DWORD* _Out_ oldCall, void* newCall, bool force = false);
+std::string productName(const char* path);
+} // namespace gameMemory

@@ -75,6 +75,8 @@ internal sealed partial class MainForm : Form
     protected override void OnLoad(EventArgs e)
     {
         base.OnLoad(e);
+        var edits = abodeRotateDeleteCheckedListBox;
+        edits.ClientSize = new Size(edits.ClientSize.Width, edits.Items.Count * edits.GetItemRectangle(0).Height);
         var workingArea = Screen.FromControl(this).WorkingArea.Size;
         // The archived designer used 144 DPI. Measure its scaled controls after
         // WinForms has applied the current font and DPI, including the footer.

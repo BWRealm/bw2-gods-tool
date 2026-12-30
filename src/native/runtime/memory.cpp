@@ -1,16 +1,16 @@
 #include "bridge.h"
 
-namespace assm {
-void __cdecl Patch_(DWORD address, const char* bytes, int size) {
+namespace gameMemory {
+void __cdecl writeBytes(DWORD address, const char* bytes, int size) {
 
-	MemRights rights(address, size);
-	if (rights.suc) memcpy(reinterpret_cast<void*>(address), bytes, size);
+	ScopedPageProtection rights(address, size);
+	if (rights.acquired) memcpy(reinterpret_cast<void*>(address), bytes, size);
 }
 
-bool RedirectCall(DWORD addrOffset, DWORD* _Out_ oldCall, void* newCall, bool force) {
+bool redirectCall(DWORD addrOffset, DWORD* _Out_ oldCall, void* newCall, bool force) {
 
-	MemRights rights((DWORD)GetModuleHandle(NULL) + addrOffset, 5);
-	if (rights.suc) {
+	ScopedPageProtection rights((DWORD)GetModuleHandle(NULL) + addrOffset, 5);
+	if (rights.acquired) {
 		if (force) {
 			*(BYTE*)((DWORD)GetModuleHandle(NULL) + addrOffset) = 0xE8;
 		} else if (*(BYTE*)((DWORD)GetModuleHandle(NULL) + addrOffset) != 0xE8) {
@@ -28,21 +28,17 @@ bool RedirectCall(DWORD addrOffset, DWORD* _Out_ oldCall, void* newCall, bool fo
 		return false;
 	}
 }
-} // namespace assm
 
-FileSystem fileSystem;
+std::string productName(const char* path) {
 
-std::string __thiscall FileSystem::GetFileProductName(char* FileName) {
-
-	std::string Result;
+	std::string result;
 	char subblock[MAX_PATH];
 	char* description = NULL;
 
-	int dwLen = GetFileVersionInfoSizeA(FileName, NULL);
-	if (!dwLen) return Result;
-	auto* sKey = new BYTE[dwLen];
-	std::unique_ptr<BYTE[]> skey_automatic_cleanup(sKey);
-	if (!GetFileVersionInfoA(FileName, NULL, dwLen, sKey)) return Result;
+	int dwLen = GetFileVersionInfoSizeA(path, NULL);
+	if (!dwLen) return result;
+	auto data = std::make_unique<BYTE[]>(dwLen);
+	if (!GetFileVersionInfoA(path, NULL, dwLen, data.get())) return result;
 
 	struct LANGANDCODEPAGE {
 		WORD wLanguage;
@@ -50,17 +46,17 @@ std::string __thiscall FileSystem::GetFileProductName(char* FileName) {
 	}* lpTranslate;
 
 	UINT cbTranslate = 0;
-	if (!VerQueryValue(sKey, "\\VarFileInfo\\Translation", (LPVOID*)&lpTranslate, &cbTranslate))
-		return Result;
+	if (!VerQueryValue(data.get(), "\\VarFileInfo\\Translation", (LPVOID*)&lpTranslate, &cbTranslate))
+		return result;
 
 	for (unsigned int i = 0; i < (cbTranslate / sizeof(LANGANDCODEPAGE)); i++) {
 		sprintf_s(subblock, "\\StringFileInfo\\%04x%04x\\ProductName", lpTranslate[i].wLanguage,
 		          lpTranslate[i].wCodePage);
 		UINT dwBytes;
-		if (VerQueryValue(sKey, subblock, (LPVOID*)&description, &dwBytes)) {
-			std::string Result(description);
-			return Result;
+		if (VerQueryValue(data.get(), subblock, (LPVOID*)&description, &dwBytes)) {
+			return std::string(description);
 		}
 	}
-	return Result;
+	return result;
 }
+} // namespace gameMemory

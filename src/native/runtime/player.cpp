@@ -6,20 +6,13 @@ Shake shake;
 bool frozen = false;
 float frozenTime = 0;
 void setTribe(GPlayer* player, int tribe) {
-
 	GPlayer::SetTribeType(player, tribe);
-	for (GTown* town = player->getGTown; town; town = town->getNextTown) {
-		if (town) {
-			for (GWorkShop* workShop = town->GWorkshop; workShop; workShop = workShop->getNext) {
-				if (workShop) GWorkShop::RecreateFlags(workShop);
-			}
-			if (town->getNumberOfArmouries) {
-				for (GArmoury* armoury = town->GArmoury; armoury; armoury = armoury->getNext) {
-					if (armoury) GArmoury::RecreateFlags(armoury);
-				}
-			}
-			// GTown::RecreateAllArmouryFlags(town);
-		}
+	for (auto* town = player->getGTown; town; town = town->getNextTown) {
+		for (auto* workshop = town->GWorkshop; workshop; workshop = workshop->getNext)
+			GWorkShop::RecreateFlags(workshop);
+		if (!town->getNumberOfArmouries) continue;
+		for (auto* armoury = town->GArmoury; armoury; armoury = armoury->getNext)
+			GArmoury::RecreateFlags(armoury);
 	}
 }
 void setColour(GGame* game, int index) {
@@ -78,41 +71,41 @@ void swapCreature(GGame* game, GPlayer* player, int type) {
 	}
 }
 
-void substateTriggerGlobalBirth(bool enabled) {
+void setConstantBirth(bool enabled) {
 
 	if (enabled)
-		assm::Patch_(0x0068E763, "\x66\x83\xBE\x26\x06\x00\x00\x01", 8);
+		gameMemory::writeBytes(0x0068E763, "\x66\x83\xBE\x26\x06\x00\x00\x01", 8);
 	else
-		assm::Patch_(0x0068E763, "\x66\x83\xBE\x26\x06\x00\x00\x00", 8);
+		gameMemory::writeBytes(0x0068E763, "\x66\x83\xBE\x26\x06\x00\x00\x00", 8);
 }
 void switchSoldierGender(bool enabled) {
 
 	if (enabled)
-		assm::Patch_(0x0068EE43, "\x83\xF8\x00", 3);
+		gameMemory::writeBytes(0x0068EE43, "\x83\xF8\x00", 3);
 	else
-		assm::Patch_(0x0068EE43, "\x83\xF8\x01", 3);
+		gameMemory::writeBytes(0x0068EE43, "\x83\xF8\x01", 3);
 }
 void removeWonderCharge(bool enabled) {
 
 	if (enabled)
-		assm::Patch_(0x0081CE26, "\x0F\x2F\x86\x38\x02\x00\x00", 7);
+		gameMemory::writeBytes(0x0081CE26, "\x0F\x2F\x86\x38\x02\x00\x00", 7);
 	else
-		assm::Patch_(0x0081CE26, "\x0F\x2F\x86\x34\x02\x00\x00", 7);
+		gameMemory::writeBytes(0x0081CE26, "\x0F\x2F\x86\x34\x02\x00\x00", 7);
 }
 void setInfiniteResource(bool enabled) {
 
 	if (enabled) {
-		assm::Patch_(0x005C0D79, "\x90\x90", 2);
+		gameMemory::writeBytes(0x005C0D79, "\x90\x90", 2);
 	} else {
-		assm::Patch_(0x005C0D79, "\x2B\xC7", 2);
+		gameMemory::writeBytes(0x005C0D79, "\x2B\xC7", 2);
 	}
 }
 void haltMineDepletion(bool enabled) {
 
 	if (enabled)
-		assm::Patch_(0X008252CA, "\x90\x90\x90\x90", 4);
+		gameMemory::writeBytes(0X008252CA, "\x90\x90\x90\x90", 4);
 	else
-		assm::Patch_(0X008252CA, "\xF3\x0F\x5C\xC2", 4);
+		gameMemory::writeBytes(0X008252CA, "\xF3\x0F\x5C\xC2", 4);
 }
 void hideBanners(bool enabled) {
 
@@ -125,10 +118,10 @@ void hideBanners(bool enabled) {
 void lightning(GPlayer* player) {
 	static float duration = 1.0f;
 
-	SHORT lCtrl = GetAsyncKeyState(VK_LSHIFT);
+	SHORT leftShift = GetAsyncKeyState(VK_LSHIFT);
 	SHORT lClick = GetAsyncKeyState(VK_LBUTTON);
 
-	if ((lCtrl & 0x8000) && (lClick & 0x8000)) {
+	if ((leftShift & 0x8000) && (lClick & 0x8000)) {
 
 		GMapCoords mapCoords[2];
 
@@ -174,7 +167,7 @@ void settings(Frame& frame, bool stop) {
 		F id;
 		void (*apply)(bool);
 	};
-	const Toggle toggles[] = {{F::Birth, substateTriggerGlobalBirth},
+	const Toggle toggles[] = {{F::Birth, setConstantBirth},
 	                          {F::Roads, setRoads},
 	                          {F::FemaleSoldiers, switchSoldierGender},
 	                          {F::FreeWonders, removeWonderCharge},

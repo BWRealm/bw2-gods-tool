@@ -14,7 +14,7 @@ DWORD WINAPI initializeGame(void*) {
 	char path[MAX_PATH]{};
 	const DWORD length = GetModuleFileNameA(nullptr, path, MAX_PATH);
 	if (!length || length >= MAX_PATH || reinterpret_cast<DWORD>(GetModuleHandle(nullptr)) != 0x00400000 ||
-	    fileSystem.GetFileProductName(path) != "Black & White 2(tm)")
+	    gameMemory::productName(path) != "Black & White 2(tm)")
 		return 0;
 	if (DetourTransactionBegin() != NO_ERROR) return 1;
 	if (DetourUpdateThread(GetCurrentThread()) != NO_ERROR ||
