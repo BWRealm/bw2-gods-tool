@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Media;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
 using NUnit.Framework;
@@ -125,6 +126,12 @@ public class EditorRegressionTests
         }
     }
 
+    [StructLayout(LayoutKind.Sequential)]
+    private struct ThumbBounds { public int Left, Top, Right, Bottom; }
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr SendMessage(IntPtr window, int message, IntPtr wParam, out ThumbBounds bounds);
+
     [TestCase(998, 683)]
     [TestCase(1366, 704)]
     [TestCase(1920, 1040)]
@@ -162,6 +169,14 @@ public class EditorRegressionTests
                 var size = TextRenderer.MeasureText(label.Text, label.Font);
                 Assert.That(label.Width, Is.GreaterThanOrEqualTo(size.Width), label.Name + " should fit on a single line");
             }
+            // The native thumb has a fixed offset even when its control is stretched.
+            const int getThumbRect = 0x0400 + 25;
+            var sizeBar = Find("CreatureSizeTrackBar");
+            var hold = Find("CreatureSizeCheckBox");
+            SendMessage(sizeBar.Handle, getThumbRect, IntPtr.Zero, out var thumb);
+            Assert.That(thumb.Right, Is.GreaterThan(thumb.Left));
+            Assert.That(sizeBar.Left + (thumb.Left + thumb.Right) / 2,
+                Is.EqualTo(hold.Left + hold.Width / 2).Within(2), "Keep the thumb centred under the lock");
             Assert.That(form.ClientSize, Is.EqualTo(host.Size));
             Assert.That(collisions, Is.Empty);
             Assert.That(Find("StatusPanel").Right, Is.EqualTo(width));
