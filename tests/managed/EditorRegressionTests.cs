@@ -87,6 +87,35 @@ public class EditorRegressionTests
         picture.Save(Path.Combine(TestContext.CurrentContext.WorkDirectory, name + ".png"));
     }
 
+    [Test]
+    public void MaximizeAndRestoreAfterScrollingPreserveBounds()
+    {
+        Application.EnableVisualStyles();
+        string path = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
+        using var form = new MainForm(path, path);
+        form.Show();
+        Control Find(string name) => form.Controls.Find(name, true).Single();
+        for (int i = 0; i < 2; ++i)
+        {
+            form.ClientSize = new Size(790, 530);
+            form.AutoScrollPosition = new Point(130, 100);
+            Assert.That(form.AutoScrollPosition.X, Is.LessThan(0));
+            form.WindowState = FormWindowState.Maximized;
+            form.PerformLayout();
+            Capture(form, "maximized");
+            if (form.ClientSize.Width >= form.AutoScrollMinSize.Width && form.ClientSize.Height >= form.AutoScrollMinSize.Height)
+            {
+                Assert.That(form.AutoScrollPosition, Is.EqualTo(Point.Empty));
+                Assert.That(Collisions(form), Is.Empty);
+                Assert.That(Find("StatusPanel").Right, Is.EqualTo(form.ClientSize.Width));
+                Assert.That(Find("StatusPanel").Bottom, Is.EqualTo(form.ClientSize.Height));
+            }
+            form.WindowState = FormWindowState.Normal;
+            form.PerformLayout();
+            Assert.That(form.HorizontalScroll.Visible && form.VerticalScroll.Visible, Is.True);
+        }
+    }
+
     [TestCase(998, 683)]
     [TestCase(1366, 704)]
     [TestCase(1920, 1040)]
@@ -106,6 +135,16 @@ public class EditorRegressionTests
         Capture(form, $"workspace-{width}");
         Control Find(string name) => form.Controls.Find(name, true).Single();
         var collisions = Collisions(form).ToList();
+        foreach (string menu in new[] { "File", "Options", "Help" })
+        {
+            var button = (Button)Find(menu + "Button");
+            button.PerformClick();
+            Assert.That(Find(menu + "Panel").Visible, Is.True);
+            collisions.AddRange(Collisions(form).Select(problem => menu + " menu — " + problem));
+            button.PerformClick();
+        }
+        Assert.That(((TextBox)Find("ActiveDirectoryTextBox")).Multiline, Is.False,
+            "The game path should use a single line without scrollbars over the next button.");
         foreach (var issue in collisions) Console.WriteLine(issue);
         Assert.Multiple(() =>
         {
