@@ -22,6 +22,9 @@ namespace Bw2.GodsTool
             if (disposing && (components != null))
             {
                 components.Dispose();
+                bodyFont?.Dispose();
+                titleFont?.Dispose();
+                boldFont?.Dispose();
                 client.Dispose();
                 artwork.Dispose();
             }
@@ -34,6 +37,7 @@ namespace Bw2.GodsTool
         ///  Required method for Designer support - do not modify
         ///  the contents of this method with the code editor.
         /// </summary>
+        // MainForm.Layout.cs owns all cell bounds and type sizing.
         private void InitializeComponent()
         {
             components = new Container();
@@ -269,50 +273,35 @@ namespace Bw2.GodsTool
             sidePanel.Controls.Add(discordPicture);
             sidePanel.Controls.Add(launchButton);
             sidePanel.Controls.Add(connectionCorner);
-            sidePanel.Location = new System.Drawing.Point(0, 37);
             sidePanel.Name = "SidePanel";
-            sidePanel.Size = new System.Drawing.Size(348, 984);
             sidePanel.TabIndex = 2;
             sidePanel.Tag = "SidePanel";
             // editorVersionLabel
-            editorVersionLabel.AutoSize = true;
             editorVersionLabel.BackColor = System.Drawing.Color.Transparent;
-            editorVersionLabel.Location = new System.Drawing.Point(210, 945);
             editorVersionLabel.Name = "EditorVersionLabel";
-            editorVersionLabel.Size = new System.Drawing.Size(122, 25);
             editorVersionLabel.TabIndex = 287;
             editorVersionLabel.Text = "Editor Version";
             // workingDirectoryPictureBox
             workingDirectoryPictureBox.BackColor = System.Drawing.Color.Transparent;
             workingDirectoryPictureBox.Image = artwork.Get("Folder");
-            workingDirectoryPictureBox.Location = new System.Drawing.Point(47, 490);
             workingDirectoryPictureBox.Name = "WorkingDirectoryPictureBox";
-            workingDirectoryPictureBox.Size = new System.Drawing.Size(37, 25);
             workingDirectoryPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             workingDirectoryPictureBox.TabIndex = 293;
             workingDirectoryPictureBox.TabStop = false;
             // workingDirectoryLabel
-            workingDirectoryLabel.AutoSize = true;
             workingDirectoryLabel.BackColor = System.Drawing.Color.Transparent;
-            workingDirectoryLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            workingDirectoryLabel.Location = new System.Drawing.Point(90, 490);
             workingDirectoryLabel.Name = "WorkingDirectoryLabel";
-            workingDirectoryLabel.Size = new System.Drawing.Size(166, 25);
             workingDirectoryLabel.TabIndex = 292;
             workingDirectoryLabel.Text = "Working Directory";
             // activeDirectoryTextBox
-            activeDirectoryTextBox.Location = new System.Drawing.Point(9, 520);
             activeDirectoryTextBox.Multiline = true;
             activeDirectoryTextBox.Name = "ActiveDirectoryTextBox";
             activeDirectoryTextBox.ReadOnly = true;
             activeDirectoryTextBox.ScrollBars = System.Windows.Forms.ScrollBars.Both;
-            activeDirectoryTextBox.Size = new System.Drawing.Size(331, 31);
             activeDirectoryTextBox.TabIndex = 291;
             // questionMarkSandBoxLandPictureBox
             questionMarkSandBoxLandPictureBox.Image = artwork.Get("Hint");
-            questionMarkSandBoxLandPictureBox.Location = new System.Drawing.Point(222, 620);
             questionMarkSandBoxLandPictureBox.Name = "QuestionMarkSandBoxLandPictureBox";
-            questionMarkSandBoxLandPictureBox.Size = new System.Drawing.Size(30, 20);
             questionMarkSandBoxLandPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             questionMarkSandBoxLandPictureBox.TabIndex = 290;
             questionMarkSandBoxLandPictureBox.TabStop = false;
@@ -321,41 +310,27 @@ namespace Bw2.GodsTool
             activeProfileListBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
             activeProfileListBox.FormattingEnabled = true;
             activeProfileListBox.ItemHeight = 25;
-            activeProfileListBox.Location = new System.Drawing.Point(9, 367);
             activeProfileListBox.Name = "ActiveProfileListBox";
-            activeProfileListBox.Size = new System.Drawing.Size(163, 100);
             activeProfileListBox.TabIndex = 289;
             // activeProfileLabel
-            activeProfileLabel.AutoSize = true;
             activeProfileLabel.BackColor = System.Drawing.Color.Transparent;
-            activeProfileLabel.Location = new System.Drawing.Point(32, 332);
             activeProfileLabel.Name = "ActiveProfileLabel";
-            activeProfileLabel.Size = new System.Drawing.Size(115, 25);
             activeProfileLabel.TabIndex = 288;
             activeProfileLabel.Text = "Active Profile";
             // gameDisplayResolutionLabel
-            gameDisplayResolutionLabel.AutoSize = true;
             gameDisplayResolutionLabel.BackColor = System.Drawing.Color.Transparent;
-            gameDisplayResolutionLabel.Location = new System.Drawing.Point(183, 332);
             gameDisplayResolutionLabel.Name = "GameDisplayResolutionLabel";
-            gameDisplayResolutionLabel.Size = new System.Drawing.Size(148, 25);
             gameDisplayResolutionLabel.TabIndex = 287;
             gameDisplayResolutionLabel.Text = "Target Resolution";
             // profileScreenResComboBox
             profileScreenResComboBox.DropDownHeight = 65;
             profileScreenResComboBox.FormattingEnabled = true;
             profileScreenResComboBox.IntegralHeight = false;
-            profileScreenResComboBox.Location = new System.Drawing.Point(176, 367);
             profileScreenResComboBox.Name = "ProfileScreenResComboBox";
-            profileScreenResComboBox.Size = new System.Drawing.Size(164, 33);
             profileScreenResComboBox.TabIndex = 273;
             // profileSettingsLabel
-            profileSettingsLabel.AutoSize = true;
             profileSettingsLabel.BackColor = System.Drawing.Color.Transparent;
-            profileSettingsLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            profileSettingsLabel.Location = new System.Drawing.Point(102, 308);
             profileSettingsLabel.Name = "ProfileSettingsLabel";
-            profileSettingsLabel.Size = new System.Drawing.Size(141, 25);
             profileSettingsLabel.TabIndex = 272;
             profileSettingsLabel.Text = "Profile Settings";
             // optionsPanel
@@ -363,24 +338,17 @@ namespace Bw2.GodsTool
             optionsPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             optionsPanel.Controls.Add(saveSettingsCheckBox);
             optionsPanel.Controls.Add(darkModeButton);
-            optionsPanel.Location = new System.Drawing.Point(0, 35);
             optionsPanel.Name = "OptionsPanel";
-            optionsPanel.Size = new System.Drawing.Size(348, 74);
             optionsPanel.TabIndex = 98;
             optionsPanel.Visible = false;
             // saveSettingsCheckBox
-            saveSettingsCheckBox.AutoSize = true;
-            saveSettingsCheckBox.Location = new System.Drawing.Point(64, 39);
             saveSettingsCheckBox.Name = "SaveSettingsCheckBox";
-            saveSettingsCheckBox.Size = new System.Drawing.Size(196, 29);
             saveSettingsCheckBox.TabIndex = 272;
             saveSettingsCheckBox.Text = "Save Editor Settings";
             saveSettingsCheckBox.UseVisualStyleBackColor = true;
             // darkModeButton
             darkModeButton.BackColor = System.Drawing.SystemColors.ButtonFace;
-            darkModeButton.Location = new System.Drawing.Point(-1, -1);
             darkModeButton.Name = "DarkModeButton";
-            darkModeButton.Size = new System.Drawing.Size(348, 34);
             darkModeButton.TabIndex = 0;
             darkModeButton.Text = "Dark Theme";
             darkModeButton.UseVisualStyleBackColor = false;
@@ -388,46 +356,34 @@ namespace Bw2.GodsTool
             helpPanel.BackColor = System.Drawing.Color.Transparent;
             helpPanel.Controls.Add(keyMapButton);
             helpPanel.Controls.Add(aboutButton);
-            helpPanel.Location = new System.Drawing.Point(1, 32);
             helpPanel.Name = "HelpPanel";
-            helpPanel.Size = new System.Drawing.Size(347, 77);
             helpPanel.TabIndex = 99;
             helpPanel.Visible = false;
             // keyMapButton
-            keyMapButton.Location = new System.Drawing.Point(0, 40);
             keyMapButton.Name = "KeyMapButton";
-            keyMapButton.Size = new System.Drawing.Size(348, 34);
             keyMapButton.TabIndex = 1;
             keyMapButton.Text = "Hotkey Map";
             keyMapButton.UseVisualStyleBackColor = true;
             // aboutButton
-            aboutButton.Location = new System.Drawing.Point(0, 3);
             aboutButton.Name = "AboutButton";
-            aboutButton.Size = new System.Drawing.Size(348, 34);
             aboutButton.TabIndex = 0;
             aboutButton.Text = "About";
             aboutButton.UseVisualStyleBackColor = true;
             // filePanel
             filePanel.BackColor = System.Drawing.Color.Transparent;
             filePanel.Controls.Add(exitButton);
-            filePanel.Location = new System.Drawing.Point(0, 32);
             filePanel.Name = "FilePanel";
-            filePanel.Size = new System.Drawing.Size(348, 37);
             filePanel.TabIndex = 100;
             filePanel.Visible = false;
             // exitButton
-            exitButton.Location = new System.Drawing.Point(0, 3);
             exitButton.Name = "ExitButton";
-            exitButton.Size = new System.Drawing.Size(348, 34);
             exitButton.TabIndex = 0;
             exitButton.Text = "Exit";
             exitButton.UseVisualStyleBackColor = true;
             // cheatStatePictureBox
             cheatStatePictureBox.BackColor = System.Drawing.Color.Transparent;
             cheatStatePictureBox.Image = artwork.Get("Inactive");
-            cheatStatePictureBox.Location = new System.Drawing.Point(165, 125);
             cheatStatePictureBox.Name = "CheatStatePictureBox";
-            cheatStatePictureBox.Size = new System.Drawing.Size(23, 23);
             cheatStatePictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             cheatStatePictureBox.TabIndex = 269;
             cheatStatePictureBox.TabStop = false;
@@ -438,230 +394,158 @@ namespace Bw2.GodsTool
             playerStatsPanel.Controls.Add(townPopulationTextBox);
             playerStatsPanel.Controls.Add(townStatsLabel);
             playerStatsPanel.Controls.Add(townTechLevelTextBox);
-            playerStatsPanel.Location = new System.Drawing.Point(32, 644);
             playerStatsPanel.Name = "PlayerStatsPanel";
-            playerStatsPanel.Size = new System.Drawing.Size(282, 102);
             playerStatsPanel.TabIndex = 268;
             // playerStatsLabel
-            playerStatsLabel.AutoSize = true;
-            playerStatsLabel.Location = new System.Drawing.Point(8, 36);
             playerStatsLabel.Name = "PlayerStatsLabel";
-            playerStatsLabel.Size = new System.Drawing.Size(264, 25);
             playerStatsLabel.TabIndex = 115;
-            playerStatsLabel.Text = "Town Pop.    Tech      Army Pop.";
+            playerStatsLabel.Text = "Town Pop.";
             // armyPopulationTextBox
             armyPopulationTextBox.Enabled = false;
-            armyPopulationTextBox.Location = new System.Drawing.Point(181, 64);
             armyPopulationTextBox.Name = "ArmyPopulationTextBox";
-            armyPopulationTextBox.Size = new System.Drawing.Size(77, 31);
             armyPopulationTextBox.TabIndex = 113;
             armyPopulationTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // townPopulationTextBox
             townPopulationTextBox.Enabled = false;
-            townPopulationTextBox.Location = new System.Drawing.Point(15, 64);
             townPopulationTextBox.Name = "TownPopulationTextBox";
-            townPopulationTextBox.Size = new System.Drawing.Size(77, 31);
             townPopulationTextBox.TabIndex = 114;
             townPopulationTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // townStatsLabel
-            townStatsLabel.AutoSize = true;
             townStatsLabel.BackColor = System.Drawing.Color.Transparent;
-            townStatsLabel.Location = new System.Drawing.Point(110, 11);
             townStatsLabel.Name = "TownStatsLabel";
-            townStatsLabel.Size = new System.Drawing.Size(60, 25);
             townStatsLabel.TabIndex = 111;
             townStatsLabel.Text = "STATS";
             // townTechLevelTextBox
             townTechLevelTextBox.Enabled = false;
-            townTechLevelTextBox.Location = new System.Drawing.Point(98, 64);
             townTechLevelTextBox.Name = "TownTechLevelTextBox";
-            townTechLevelTextBox.Size = new System.Drawing.Size(77, 31);
             townTechLevelTextBox.TabIndex = 112;
             townTechLevelTextBox.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // defineCustomExeButton
-            defineCustomExeButton.Location = new System.Drawing.Point(9, 554);
-            defineCustomExeButton.Size = new System.Drawing.Size(331, 34);
             defineCustomExeButton.Name = "DefineCustomExeButton";
             defineCustomExeButton.TabIndex = 110;
             defineCustomExeButton.Text = "Set .exe Path";
-            defineCustomExeButton.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             defineCustomExeButton.UseVisualStyleBackColor = true;
             // loadCustomLandButton
-            loadCustomLandButton.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            loadCustomLandButton.Location = new System.Drawing.Point(160, 615);
             loadCustomLandButton.Name = "LoadCustomLandButton";
-            loadCustomLandButton.Size = new System.Drawing.Size(56, 31);
             loadCustomLandButton.TabIndex = 108;
             loadCustomLandButton.Text = "Play";
             loadCustomLandButton.UseVisualStyleBackColor = true;
             // landNameTextBox
-            landNameTextBox.Location = new System.Drawing.Point(45, 615);
-            landNameTextBox.MaximumSize = new System.Drawing.Size(153, 35);
             landNameTextBox.Name = "LandNameTextBox";
-            landNameTextBox.Size = new System.Drawing.Size(111, 31);
             landNameTextBox.TabIndex = 107;
             // playgroundLabel
-            playgroundLabel.AutoSize = true;
             playgroundLabel.BackColor = System.Drawing.Color.Transparent;
-            playgroundLabel.Location = new System.Drawing.Point(45, 589);
             playgroundLabel.Name = "PlaygroundLabel";
-            playgroundLabel.Size = new System.Drawing.Size(169, 25);
             playgroundLabel.TabIndex = 106;
             playgroundLabel.Text = "Load Sandbox Land";
             // advisorsPictureBox
             advisorsPictureBox.BackColor = System.Drawing.Color.Transparent;
             advisorsPictureBox.Image = artwork.Get("Advisors");
-            advisorsPictureBox.Location = new System.Drawing.Point(3, 735);
             advisorsPictureBox.Name = "AdvisorsPictureBox";
-            advisorsPictureBox.Size = new System.Drawing.Size(163, 273);
             advisorsPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             advisorsPictureBox.TabIndex = 102;
             advisorsPictureBox.TabStop = false;
             // siteLinkLabel
-            siteLinkLabel.AutoSize = true;
             siteLinkLabel.BackColor = System.Drawing.Color.Transparent;
             siteLinkLabel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            siteLinkLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
             siteLinkLabel.LinkColor = System.Drawing.Color.Black;
-            siteLinkLabel.Location = new System.Drawing.Point(225, 759);
             siteLinkLabel.Name = "SiteLinkLabel";
-            siteLinkLabel.Size = new System.Drawing.Size(109, 27);
             siteLinkLabel.TabIndex = 104;
             siteLinkLabel.TabStop = true;
             siteLinkLabel.Text = "Official Site";
             // windowedModeCheckBox
-            windowedModeCheckBox.AutoSize = true;
             windowedModeCheckBox.BackColor = System.Drawing.Color.Transparent;
-            windowedModeCheckBox.Location = new System.Drawing.Point(17, 229);
             windowedModeCheckBox.Name = "WindowedModeCheckBox";
-            windowedModeCheckBox.Size = new System.Drawing.Size(176, 29);
             windowedModeCheckBox.TabIndex = 101;
             windowedModeCheckBox.Text = "Windowed Mode";
             windowedModeCheckBox.UseVisualStyleBackColor = false;
             // helpButton
-            helpButton.Location = new System.Drawing.Point(231, 0);
             helpButton.Name = "HelpButton";
-            helpButton.Size = new System.Drawing.Size(118, 34);
             helpButton.TabIndex = 38;
             helpButton.Text = "Help";
             helpButton.UseVisualStyleBackColor = true;
             // optionsButton
-            optionsButton.Location = new System.Drawing.Point(114, 0);
-            optionsButton.Name = "optionsButton";
-            optionsButton.Size = new System.Drawing.Size(119, 34);
+            optionsButton.Name = "OptionsButton";
             optionsButton.TabIndex = 58;
             optionsButton.Text = "Options";
             optionsButton.UseVisualStyleBackColor = true;
             // crashDumpsCheckBox
-            crashDumpsCheckBox.AutoSize = true;
             crashDumpsCheckBox.BackColor = System.Drawing.Color.Transparent;
-            crashDumpsCheckBox.Location = new System.Drawing.Point(17, 193);
             crashDumpsCheckBox.Name = "CrashDumpsCheckBox";
-            crashDumpsCheckBox.Size = new System.Drawing.Size(202, 29);
             crashDumpsCheckBox.TabIndex = 60;
             crashDumpsCheckBox.Text = "Enable Crash Dumps";
             crashDumpsCheckBox.UseVisualStyleBackColor = false;
             // keyboardMappingCheckBox
-            keyboardMappingCheckBox.AutoSize = true;
             keyboardMappingCheckBox.BackColor = System.Drawing.Color.Transparent;
-            keyboardMappingCheckBox.Location = new System.Drawing.Point(17, 158);
             keyboardMappingCheckBox.Name = "KeyboardMappingCheckBox";
-            keyboardMappingCheckBox.Size = new System.Drawing.Size(160, 29);
             keyboardMappingCheckBox.TabIndex = 59;
             keyboardMappingCheckBox.Text = "Enable Hotkeys";
             keyboardMappingCheckBox.UseVisualStyleBackColor = false;
             // fileButton
-            fileButton.Location = new System.Drawing.Point(0, 0);
             fileButton.Name = "FileButton";
-            fileButton.Size = new System.Drawing.Size(116, 34);
             fileButton.TabIndex = 58;
             fileButton.Text = "File";
             fileButton.UseVisualStyleBackColor = true;
             // debugModeCheckBox
-            debugModeCheckBox.AutoSize = true;
             debugModeCheckBox.BackColor = System.Drawing.Color.Transparent;
-            debugModeCheckBox.Location = new System.Drawing.Point(17, 264);
             debugModeCheckBox.Name = "DebugModeCheckBox";
-            debugModeCheckBox.Size = new System.Drawing.Size(144, 29);
             debugModeCheckBox.TabIndex = 36;
             debugModeCheckBox.Text = "Debug Mode";
             debugModeCheckBox.UseVisualStyleBackColor = false;
             debugModeCheckBox.Visible = true;
             // enableCheatsCheckBox
-            enableCheatsCheckBox.AutoSize = true;
             enableCheatsCheckBox.BackColor = System.Drawing.Color.Transparent;
-            enableCheatsCheckBox.Location = new System.Drawing.Point(17, 122);
             enableCheatsCheckBox.Name = "EnableCheatsCheckBox";
-            enableCheatsCheckBox.Size = new System.Drawing.Size(148, 29);
             enableCheatsCheckBox.TabIndex = 35;
             enableCheatsCheckBox.Text = "Enable Cheats";
             enableCheatsCheckBox.UseVisualStyleBackColor = false;
             // websitePicture
             websitePicture.BackColor = System.Drawing.Color.Transparent;
             websitePicture.Image = artwork.Get("Web");
-            websitePicture.Location = new System.Drawing.Point(183, 751);
             websitePicture.Name = "WebsitePicture";
-            websitePicture.Size = new System.Drawing.Size(43, 47);
             websitePicture.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             websitePicture.TabIndex = 16;
             websitePicture.TabStop = false;
             // youtubePicture
             youtubePicture.BackColor = System.Drawing.Color.Transparent;
             youtubePicture.Image = artwork.Get("YouTube");
-            youtubePicture.Location = new System.Drawing.Point(147, 810);
             youtubePicture.Name = "YoutubePicture";
-            youtubePicture.Size = new System.Drawing.Size(198, 102);
             youtubePicture.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             youtubePicture.TabIndex = 15;
             youtubePicture.TabStop = false;
             // discordPicture
             discordPicture.BackColor = System.Drawing.Color.Transparent;
             discordPicture.Image = artwork.Get("Discord");
-            discordPicture.Location = new System.Drawing.Point(166, 881);
             discordPicture.Name = "DiscordPicture";
-            discordPicture.Size = new System.Drawing.Size(176, 95);
             discordPicture.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             discordPicture.TabIndex = 14;
             discordPicture.TabStop = false;
             // launchButton
-            launchButton.Location = new System.Drawing.Point(176, 434);
             launchButton.Name = "LaunchButton";
-            launchButton.Size = new System.Drawing.Size(164, 35);
             launchButton.TabIndex = 0;
             launchButton.Text = "Launch BW2";
-            launchButton.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             launchButton.UseVisualStyleBackColor = true;
             // connectionCorner
             connectionCorner.BackColor = System.Drawing.Color.Transparent;
             connectionCorner.Image = artwork.Get("Corner");
-            connectionCorner.Location = new System.Drawing.Point(1, 111);
             connectionCorner.Name = "connectionCorner";
-            connectionCorner.Size = new System.Drawing.Size(231, 57);
             connectionCorner.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             connectionCorner.TabIndex = 271;
             connectionCorner.TabStop = false;
             // connectionLabel
-            connectionLabel.AutoSize = true;
             connectionLabel.BackColor = System.Drawing.Color.Transparent;
-            connectionLabel.Location = new System.Drawing.Point(883, 10);
             connectionLabel.Name = "ServerConnectionLabel";
-            connectionLabel.Size = new System.Drawing.Size(202, 25);
             connectionLabel.TabIndex = 292;
             connectionLabel.Text = "Disconnected";
             // twoEdgePictureBox
             twoEdgePictureBox.BackColor = System.Drawing.Color.Transparent;
             twoEdgePictureBox.Image = artwork.Get("Edge");
-            twoEdgePictureBox.Location = new System.Drawing.Point(848, 0);
             twoEdgePictureBox.Name = "TwoEdgePictureBox";
-            twoEdgePictureBox.Size = new System.Drawing.Size(270, 45);
             twoEdgePictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             twoEdgePictureBox.TabIndex = 291;
             twoEdgePictureBox.TabStop = false;
             // thorPowerCheckBox
-            thorPowerCheckBox.AutoSize = true;
-            thorPowerCheckBox.Location = new System.Drawing.Point(366, 618);
             thorPowerCheckBox.Name = "ThorPowerCheckBox";
-            thorPowerCheckBox.Size = new System.Drawing.Size(127, 29);
             thorPowerCheckBox.TabIndex = 270;
             thorPowerCheckBox.Text = "Thor Power";
             hints.SetToolTip(thorPowerCheckBox, "Hold left Shift and click to call lightning.");
@@ -669,35 +553,27 @@ namespace Bw2.GodsTool
             // creatureActionButton
             creatureActionButton.BackColor = System.Drawing.SystemColors.Highlight;
             creatureActionButton.ForeColor = System.Drawing.SystemColors.HighlightText;
-            creatureActionButton.Location = new System.Drawing.Point(1394, 587);
             creatureActionButton.Name = "CreatureActionButton";
-            creatureActionButton.Size = new System.Drawing.Size(78, 37);
             creatureActionButton.TabIndex = 267;
             creatureActionButton.Text = "Run";
             creatureActionButton.UseVisualStyleBackColor = false;
             // creatureActionDurationComboBox
             creatureActionDurationComboBox.FormattingEnabled = true;
             creatureActionDurationComboBox.Items.AddRange(new object[] { "1", "2", "3", "4", "5", "10", "15", "20", "25", "30" });
-            creatureActionDurationComboBox.Location = new System.Drawing.Point(1278, 587);
             creatureActionDurationComboBox.Name = "CreatureActionDurationComboBox";
-            creatureActionDurationComboBox.Size = new System.Drawing.Size(110, 33);
             creatureActionDurationComboBox.TabIndex = 266;
             creatureActionDurationComboBox.Text = "Duration";
             // creatureAnimationButton
             creatureAnimationButton.BackColor = System.Drawing.SystemColors.Highlight;
             creatureAnimationButton.ForeColor = System.Drawing.SystemColors.HighlightText;
-            creatureAnimationButton.Location = new System.Drawing.Point(1394, 544);
             creatureAnimationButton.Name = "CreatureAnimationButton";
-            creatureAnimationButton.Size = new System.Drawing.Size(78, 37);
             creatureAnimationButton.TabIndex = 265;
             creatureAnimationButton.Text = "Run";
             creatureAnimationButton.UseVisualStyleBackColor = false;
             // creatureAnimationDurationComboBox
             creatureAnimationDurationComboBox.FormattingEnabled = true;
             creatureAnimationDurationComboBox.Items.AddRange(new object[] { "1", "2", "3", "4", "5", "10", "15", "20", "25", "30" });
-            creatureAnimationDurationComboBox.Location = new System.Drawing.Point(1278, 548);
             creatureAnimationDurationComboBox.Name = "CreatureAnimationDurationComboBox";
-            creatureAnimationDurationComboBox.Size = new System.Drawing.Size(110, 33);
             creatureAnimationDurationComboBox.TabIndex = 264;
             creatureAnimationDurationComboBox.Text = "Duration";
             // creatureAnimationComboBox
@@ -706,9 +582,7 @@ namespace Bw2.GodsTool
             creatureAnimationComboBox.FormattingEnabled = true;
             creatureAnimationComboBox.IntegralHeight = false;
             creatureAnimationComboBox.Items.AddRange(Catalog.Animations);
-            creatureAnimationComboBox.Location = new System.Drawing.Point(1087, 548);
             creatureAnimationComboBox.Name = "CreatureAnimationComboBox";
-            creatureAnimationComboBox.Size = new System.Drawing.Size(187, 33);
             creatureAnimationComboBox.TabIndex = 263;
             creatureAnimationComboBox.Text = "Creature Animation";
             // creatureActionComboBox
@@ -717,9 +591,7 @@ namespace Bw2.GodsTool
             creatureActionComboBox.FormattingEnabled = true;
             creatureActionComboBox.IntegralHeight = false;
             creatureActionComboBox.Items.AddRange(Catalog.Actions);
-            creatureActionComboBox.Location = new System.Drawing.Point(1087, 587);
             creatureActionComboBox.Name = "CreatureActionComboBox";
-            creatureActionComboBox.Size = new System.Drawing.Size(187, 33);
             creatureActionComboBox.TabIndex = 262;
             creatureActionComboBox.Text = "Creature Action";
             // creatureEmotionsPanel
@@ -735,81 +607,49 @@ namespace Bw2.GodsTool
             creatureEmotionsPanel.Controls.Add(creatureAngerLabel);
             creatureEmotionsPanel.Controls.Add(creatureFearLabel);
             creatureEmotionsPanel.Controls.Add(creatureEmotionsLabel);
-            creatureEmotionsPanel.Location = new System.Drawing.Point(1087, 318);
             creatureEmotionsPanel.Name = "CreatureEmotionsPanel";
-            creatureEmotionsPanel.Size = new System.Drawing.Size(385, 206);
             creatureEmotionsPanel.TabIndex = 261;
             // creatureBoredomTrackBar
-            creatureBoredomTrackBar.Location = new System.Drawing.Point(91, 146);
             creatureBoredomTrackBar.Maximum = 100;
             creatureBoredomTrackBar.Name = "CreatureBoredomTrackBar";
-            creatureBoredomTrackBar.AutoSize = false;
-            creatureBoredomTrackBar.Size = new System.Drawing.Size(246, 42);
             creatureBoredomTrackBar.TabIndex = 270;
             creatureBoredomTrackBar.TickFrequency = 25;
             // creatureBoredomCheckBox
-            creatureBoredomCheckBox.AutoSize = true;
-            creatureBoredomCheckBox.Location = new System.Drawing.Point(337, 150);
             creatureBoredomCheckBox.Name = "CreatureBoredomCheckBox";
-            creatureBoredomCheckBox.Size = new System.Drawing.Size(22, 21);
             creatureBoredomCheckBox.TabIndex = 94;
             creatureBoredomCheckBox.UseVisualStyleBackColor = true;
             // creatureAngerTrackBar
-            creatureAngerTrackBar.Location = new System.Drawing.Point(90, 91);
             creatureAngerTrackBar.Maximum = 100;
             creatureAngerTrackBar.Name = "CreatureAngerTrackBar";
-            creatureAngerTrackBar.AutoSize = false;
-            creatureAngerTrackBar.Size = new System.Drawing.Size(247, 42);
             creatureAngerTrackBar.TabIndex = 269;
             creatureAngerTrackBar.TickFrequency = 25;
             // creatureAngerCheckBox
-            creatureAngerCheckBox.AutoSize = true;
-            creatureAngerCheckBox.Location = new System.Drawing.Point(337, 94);
             creatureAngerCheckBox.Name = "CreatureAngerCheckBox";
-            creatureAngerCheckBox.Size = new System.Drawing.Size(22, 21);
             creatureAngerCheckBox.TabIndex = 93;
             creatureAngerCheckBox.UseVisualStyleBackColor = true;
             // creatureFearTrackBar
-            creatureFearTrackBar.Location = new System.Drawing.Point(90, 43);
             creatureFearTrackBar.Maximum = 100;
             creatureFearTrackBar.Name = "CreatureFearTrackBar";
-            creatureFearTrackBar.AutoSize = false;
-            creatureFearTrackBar.Size = new System.Drawing.Size(247, 42);
             creatureFearTrackBar.TabIndex = 268;
             creatureFearTrackBar.TickFrequency = 25;
             // creatureFearCheckBox
-            creatureFearCheckBox.AutoSize = true;
-            creatureFearCheckBox.Location = new System.Drawing.Point(337, 47);
             creatureFearCheckBox.Name = "CreatureFearCheckBox";
-            creatureFearCheckBox.Size = new System.Drawing.Size(22, 21);
             creatureFearCheckBox.TabIndex = 92;
             creatureFearCheckBox.UseVisualStyleBackColor = true;
             // creatureBoredomLabel
-            creatureBoredomLabel.AutoSize = true;
-            creatureBoredomLabel.Location = new System.Drawing.Point(12, 146);
             creatureBoredomLabel.Name = "CreatureBoredomLabel";
-            creatureBoredomLabel.Size = new System.Drawing.Size(86, 25);
             creatureBoredomLabel.TabIndex = 6;
             creatureBoredomLabel.Text = "Boredom";
             // creatureAngerLabel
-            creatureAngerLabel.AutoSize = true;
-            creatureAngerLabel.Location = new System.Drawing.Point(12, 91);
             creatureAngerLabel.Name = "CreatureAngerLabel";
-            creatureAngerLabel.Size = new System.Drawing.Size(60, 25);
             creatureAngerLabel.TabIndex = 5;
             creatureAngerLabel.Text = "Anger";
             // creatureFearLabel
-            creatureFearLabel.AutoSize = true;
-            creatureFearLabel.Location = new System.Drawing.Point(12, 43);
             creatureFearLabel.Name = "CreatureFearLabel";
-            creatureFearLabel.Size = new System.Drawing.Size(45, 25);
             creatureFearLabel.TabIndex = 4;
             creatureFearLabel.Text = "Fear";
             // creatureEmotionsLabel
-            creatureEmotionsLabel.AutoSize = true;
-            creatureEmotionsLabel.Location = new System.Drawing.Point(115, -1);
             creatureEmotionsLabel.Name = "CreatureEmotionsLabel";
-            creatureEmotionsLabel.Size = new System.Drawing.Size(158, 25);
             creatureEmotionsLabel.TabIndex = 0;
             creatureEmotionsLabel.Text = "Creature Emotions";
             // globalSiegeLevelComboBox
@@ -818,9 +658,7 @@ namespace Bw2.GodsTool
             globalSiegeLevelComboBox.FormattingEnabled = true;
             globalSiegeLevelComboBox.IntegralHeight = false;
             globalSiegeLevelComboBox.Items.AddRange(new object[] { "Level 1", "Level 2", "Level 3", "Level 4", "Level 5", "Level 6", "Level 7", "Level 8", "Level 9", "Level 10" });
-            globalSiegeLevelComboBox.Location = new System.Drawing.Point(609, 890);
             globalSiegeLevelComboBox.Name = "GlobalSiegeLevelComboBox";
-            globalSiegeLevelComboBox.Size = new System.Drawing.Size(181, 33);
             globalSiegeLevelComboBox.TabIndex = 260;
             // globalRangedLevelComboBox
             globalRangedLevelComboBox.DropDownHeight = 150;
@@ -828,9 +666,7 @@ namespace Bw2.GodsTool
             globalRangedLevelComboBox.FormattingEnabled = true;
             globalRangedLevelComboBox.IntegralHeight = false;
             globalRangedLevelComboBox.Items.AddRange(new object[] { "Level 1", "Level 2", "Level 3", "Level 4", "Level 5", "Level 6", "Level 7", "Level 8", "Level 9", "Level 10" });
-            globalRangedLevelComboBox.Location = new System.Drawing.Point(609, 812);
             globalRangedLevelComboBox.Name = "GlobalRangedLevelComboBox";
-            globalRangedLevelComboBox.Size = new System.Drawing.Size(181, 33);
             globalRangedLevelComboBox.TabIndex = 259;
             // globalMeleeLevelComboBox
             globalMeleeLevelComboBox.DropDownHeight = 150;
@@ -838,46 +674,31 @@ namespace Bw2.GodsTool
             globalMeleeLevelComboBox.FormattingEnabled = true;
             globalMeleeLevelComboBox.IntegralHeight = false;
             globalMeleeLevelComboBox.Items.AddRange(new object[] { "Level 1", "Level 2", "Level 3", "Level 4", "Level 5", "Level 6", "Level 7", "Level 8", "Level 9", "Level 10" });
-            globalMeleeLevelComboBox.Location = new System.Drawing.Point(609, 734);
             globalMeleeLevelComboBox.Name = "GlobalMeleeLevelComboBox";
-            globalMeleeLevelComboBox.Size = new System.Drawing.Size(181, 33);
             globalMeleeLevelComboBox.TabIndex = 258;
             // globalSiegeLevelLabel
-            globalSiegeLevelLabel.AutoSize = true;
-            globalSiegeLevelLabel.Location = new System.Drawing.Point(622, 855);
             globalSiegeLevelLabel.Name = "GlobalSiegeLevelLabel";
-            globalSiegeLevelLabel.Size = new System.Drawing.Size(155, 25);
             globalSiegeLevelLabel.TabIndex = 257;
             globalSiegeLevelLabel.Text = "Global Siege Level";
             // globalRangedLevelLabel
-            globalRangedLevelLabel.AutoSize = true;
-            globalRangedLevelLabel.Location = new System.Drawing.Point(612, 777);
             globalRangedLevelLabel.Name = "GlobalRangedLevelLabel";
-            globalRangedLevelLabel.Size = new System.Drawing.Size(173, 25);
             globalRangedLevelLabel.TabIndex = 256;
             globalRangedLevelLabel.Text = "Global Ranged Level";
             // globalMeleeLevelLabel
-            globalMeleeLevelLabel.AutoSize = true;
-            globalMeleeLevelLabel.Location = new System.Drawing.Point(620, 699);
             globalMeleeLevelLabel.Name = "GlobalMeleeLevelLabel";
-            globalMeleeLevelLabel.Size = new System.Drawing.Size(159, 25);
             globalMeleeLevelLabel.TabIndex = 255;
             globalMeleeLevelLabel.Text = "Global Melee Level";
             // createArmyButton
             createArmyButton.BackColor = System.Drawing.SystemColors.Highlight;
             createArmyButton.ForeColor = System.Drawing.SystemColors.HighlightText;
-            createArmyButton.Location = new System.Drawing.Point(376, 929);
             createArmyButton.Name = "CreateArmyButton";
-            createArmyButton.Size = new System.Drawing.Size(182, 37);
             createArmyButton.TabIndex = 254;
             createArmyButton.Text = "Create";
             createArmyButton.UseVisualStyleBackColor = false;
             // armyGenerationPointComboBox
             armyGenerationPointComboBox.FormattingEnabled = true;
             armyGenerationPointComboBox.Items.AddRange(new object[] { "Town", "Under Hand" });
-            armyGenerationPointComboBox.Location = new System.Drawing.Point(376, 890);
             armyGenerationPointComboBox.Name = "ArmyGenerationPointComboBox";
-            armyGenerationPointComboBox.Size = new System.Drawing.Size(181, 33);
             armyGenerationPointComboBox.TabIndex = 253;
             armyGenerationPointComboBox.Text = "Generate At";
             // armyLevelComboBox
@@ -885,17 +706,13 @@ namespace Bw2.GodsTool
             armyLevelComboBox.FormattingEnabled = true;
             armyLevelComboBox.IntegralHeight = false;
             armyLevelComboBox.Items.AddRange(new object[] { "Level 1", "Level 2", "Level 3", "Level 4", "Level 5", "Level 6", "Level 7", "Level 8", "Level 9", "Level 10" });
-            armyLevelComboBox.Location = new System.Drawing.Point(376, 851);
             armyLevelComboBox.Name = "ArmyLevelComboBox";
-            armyLevelComboBox.Size = new System.Drawing.Size(182, 33);
             armyLevelComboBox.TabIndex = 252;
             armyLevelComboBox.Text = "Level";
             // armyOwnerComboBox
             armyOwnerComboBox.FormattingEnabled = true;
             armyOwnerComboBox.Items.AddRange(new object[] { "Player", "AI_1 (Enemy)", "AI_2", "AI_3", "AI_4" });
-            armyOwnerComboBox.Location = new System.Drawing.Point(376, 812);
             armyOwnerComboBox.Name = "ArmyOwnerComboBox";
-            armyOwnerComboBox.Size = new System.Drawing.Size(181, 33);
             armyOwnerComboBox.TabIndex = 251;
             armyOwnerComboBox.Text = "Owner";
             // armySizeComboBox
@@ -903,9 +720,7 @@ namespace Bw2.GodsTool
             armySizeComboBox.FormattingEnabled = true;
             armySizeComboBox.IntegralHeight = false;
             armySizeComboBox.Items.AddRange(new object[] { "10", "20", "30", "40", "50", "60", "70", "80", "90", "100", "110", "120", "140", "150" });
-            armySizeComboBox.Location = new System.Drawing.Point(376, 773);
             armySizeComboBox.Name = "ArmySizeComboBox";
-            armySizeComboBox.Size = new System.Drawing.Size(181, 33);
             armySizeComboBox.TabIndex = 250;
             armySizeComboBox.Text = "Size";
             // armyTypeComboBox
@@ -914,566 +729,362 @@ namespace Bw2.GodsTool
             armyTypeComboBox.IntegralHeight = false;
             armyTypeComboBox.ItemHeight = 25;
             armyTypeComboBox.Items.AddRange(new object[] { "Aztec Melee", "Aztec Ranged", "Japanese Melee", "Japanese Ranged", "Egyptian Melee", "Egyptian Ranged", "Greek Melee", "Greek Ranged", "Norse Melee", "Norse Ranged", "Skeleton Melee", "Marauder", "Seven Samurai", "Monk", "Siege Weapon" });
-            armyTypeComboBox.Location = new System.Drawing.Point(376, 734);
             armyTypeComboBox.Name = "ArmyTypeComboBox";
-            armyTypeComboBox.Size = new System.Drawing.Size(181, 33);
             armyTypeComboBox.TabIndex = 249;
             armyTypeComboBox.Text = "Type";
             // createArmyLabel
-            createArmyLabel.AutoSize = true;
-            createArmyLabel.Location = new System.Drawing.Point(412, 699);
             createArmyLabel.Name = "CreateArmyLabel";
-            createArmyLabel.Size = new System.Drawing.Size(110, 25);
             createArmyLabel.TabIndex = 248;
             createArmyLabel.Text = "Create Army";
             // entityControlsLabel
-            entityControlsLabel.AutoSize = true;
-            entityControlsLabel.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            entityControlsLabel.Location = new System.Drawing.Point(1108, 660);
             entityControlsLabel.Name = "EntityControlsLabel";
-            entityControlsLabel.Size = new System.Drawing.Size(153, 30);
             entityControlsLabel.TabIndex = 247;
             entityControlsLabel.Text = "Entity Controls";
             // creatureEnergyPlusLabel
-            creatureEnergyPlusLabel.AutoSize = true;
-            creatureEnergyPlusLabel.Location = new System.Drawing.Point(978, 335);
             creatureEnergyPlusLabel.Name = "CreatureEnergyPlusLabel";
-            creatureEnergyPlusLabel.Size = new System.Drawing.Size(24, 25);
             creatureEnergyPlusLabel.TabIndex = 246;
             creatureEnergyPlusLabel.Text = "+";
             // creatureEnergyCheckBox
-            creatureEnergyCheckBox.AutoSize = true;
-            creatureEnergyCheckBox.Location = new System.Drawing.Point(1008, 320);
             creatureEnergyCheckBox.Name = "CreatureEnergyCheckBox";
-            creatureEnergyCheckBox.Size = new System.Drawing.Size(22, 21);
             creatureEnergyCheckBox.TabIndex = 245;
             creatureEnergyCheckBox.UseVisualStyleBackColor = true;
             // creatureEnergyLabel
-            creatureEnergyLabel.AutoSize = true;
-            creatureEnergyLabel.Location = new System.Drawing.Point(990, 536);
             creatureEnergyLabel.Name = "CreatureEnergyLabel";
-            creatureEnergyLabel.Size = new System.Drawing.Size(66, 25);
             creatureEnergyLabel.TabIndex = 244;
             creatureEnergyLabel.Text = "Energy";
             // creatureEnergyTrackBar
-            creatureEnergyTrackBar.Location = new System.Drawing.Point(1003, 338);
             creatureEnergyTrackBar.Maximum = 100;
             creatureEnergyTrackBar.Name = "CreatureEnergyTrackBar";
             creatureEnergyTrackBar.Orientation = System.Windows.Forms.Orientation.Vertical;
-            creatureEnergyTrackBar.Size = new System.Drawing.Size(69, 195);
             creatureEnergyTrackBar.SmallChange = 5;
             creatureEnergyTrackBar.TabIndex = 243;
             creatureEnergyTrackBar.TickFrequency = 25;
             // creatureHealthLabel
-            creatureHealthLabel.AutoSize = true;
-            creatureHealthLabel.Location = new System.Drawing.Point(890, 536);
             creatureHealthLabel.Name = "CreatureHealthLabel";
-            creatureHealthLabel.Size = new System.Drawing.Size(60, 30);
             creatureHealthLabel.TabIndex = 242;
             creatureHealthLabel.Text = "Health";
             creatureHealthLabel.UseCompatibleTextRendering = true;
             // creatureHealthPlusLabel
-            creatureHealthPlusLabel.AutoSize = true;
-            creatureHealthPlusLabel.Location = new System.Drawing.Point(878, 335);
             creatureHealthPlusLabel.Name = "CreatureHealthPlusLabel";
-            creatureHealthPlusLabel.Size = new System.Drawing.Size(24, 25);
             creatureHealthPlusLabel.TabIndex = 241;
             creatureHealthPlusLabel.Text = "+";
             // creatureHealthCheckBox
-            creatureHealthCheckBox.AutoSize = true;
-            creatureHealthCheckBox.Location = new System.Drawing.Point(908, 320);
             creatureHealthCheckBox.Name = "CreatureHealthCheckBox";
-            creatureHealthCheckBox.Size = new System.Drawing.Size(22, 21);
             creatureHealthCheckBox.TabIndex = 240;
             creatureHealthCheckBox.UseVisualStyleBackColor = true;
             // creatureHealthTrackBar
-            creatureHealthTrackBar.Location = new System.Drawing.Point(903, 338);
             creatureHealthTrackBar.Maximum = 100;
             creatureHealthTrackBar.Name = "CreatureHealthTrackBar";
             creatureHealthTrackBar.Orientation = System.Windows.Forms.Orientation.Vertical;
-            creatureHealthTrackBar.Size = new System.Drawing.Size(69, 195);
             creatureHealthTrackBar.SmallChange = 5;
             creatureHealthTrackBar.TabIndex = 239;
             creatureHealthTrackBar.TickFrequency = 25;
             // creatureAgePlusLabel
-            creatureAgePlusLabel.AutoSize = true;
-            creatureAgePlusLabel.Location = new System.Drawing.Point(1378, 83);
             creatureAgePlusLabel.Name = "CreatureAgePlusLabel";
-            creatureAgePlusLabel.Size = new System.Drawing.Size(24, 25);
             creatureAgePlusLabel.TabIndex = 238;
             creatureAgePlusLabel.Text = "+";
             // creatureAgeCheckBox
-            creatureAgeCheckBox.AutoSize = true;
-            creatureAgeCheckBox.Location = new System.Drawing.Point(1408, 65);
             creatureAgeCheckBox.Name = "CreatureAgeCheckBox";
-            creatureAgeCheckBox.Size = new System.Drawing.Size(22, 21);
             creatureAgeCheckBox.TabIndex = 237;
             creatureAgeCheckBox.UseVisualStyleBackColor = true;
             // creatureAgeLabel
-            creatureAgeLabel.AutoSize = true;
-            creatureAgeLabel.Location = new System.Drawing.Point(1403, 281);
             creatureAgeLabel.Name = "CreatureAgeLabel";
-            creatureAgeLabel.Size = new System.Drawing.Size(44, 25);
             creatureAgeLabel.TabIndex = 236;
             creatureAgeLabel.Text = "Age";
             // creatureAgeTrackBar
-            creatureAgeTrackBar.Location = new System.Drawing.Point(1403, 83);
             creatureAgeTrackBar.Maximum = 100;
             creatureAgeTrackBar.Name = "CreatureAgeTrackBar";
             creatureAgeTrackBar.Orientation = System.Windows.Forms.Orientation.Vertical;
-            creatureAgeTrackBar.Size = new System.Drawing.Size(69, 192);
             creatureAgeTrackBar.SmallChange = 5;
             creatureAgeTrackBar.TabIndex = 235;
             creatureAgeTrackBar.TickFrequency = 25;
             // creatureHairCheckBox
-            creatureHairCheckBox.AutoSize = true;
-            creatureHairCheckBox.Location = new System.Drawing.Point(1308, 65);
             creatureHairCheckBox.Name = "CreatureHairCheckBox";
-            creatureHairCheckBox.Size = new System.Drawing.Size(22, 21);
             creatureHairCheckBox.TabIndex = 234;
             creatureHairCheckBox.UseVisualStyleBackColor = true;
             // creatureFatnessCheckBox
-            creatureFatnessCheckBox.AutoSize = true;
-            creatureFatnessCheckBox.Location = new System.Drawing.Point(1208, 65);
             creatureFatnessCheckBox.Name = "CreatureFatnessCheckBox";
-            creatureFatnessCheckBox.Size = new System.Drawing.Size(22, 21);
             creatureFatnessCheckBox.TabIndex = 233;
             creatureFatnessCheckBox.UseVisualStyleBackColor = true;
             // creatureMuscleCheckBox
-            creatureMuscleCheckBox.AutoSize = true;
-            creatureMuscleCheckBox.Location = new System.Drawing.Point(1108, 65);
             creatureMuscleCheckBox.Name = "CreatureMuscleCheckBox";
-            creatureMuscleCheckBox.Size = new System.Drawing.Size(22, 21);
             creatureMuscleCheckBox.TabIndex = 232;
             creatureMuscleCheckBox.UseVisualStyleBackColor = true;
             // creatureSizeCheckBox
-            creatureSizeCheckBox.AutoSize = true;
-            creatureSizeCheckBox.Location = new System.Drawing.Point(1008, 65);
             creatureSizeCheckBox.Name = "CreatureSizeCheckBox";
-            creatureSizeCheckBox.Size = new System.Drawing.Size(22, 21);
             creatureSizeCheckBox.TabIndex = 231;
             creatureSizeCheckBox.UseVisualStyleBackColor = true;
             // creatureAlignmentCheckBox
-            creatureAlignmentCheckBox.AutoSize = true;
-            creatureAlignmentCheckBox.Location = new System.Drawing.Point(908, 65);
             creatureAlignmentCheckBox.Name = "CreatureAlignmentCheckBox";
-            creatureAlignmentCheckBox.Size = new System.Drawing.Size(22, 21);
             creatureAlignmentCheckBox.TabIndex = 230;
             creatureAlignmentCheckBox.UseVisualStyleBackColor = true;
             // armyControlsLabel
-            armyControlsLabel.AutoSize = true;
-            armyControlsLabel.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            armyControlsLabel.Location = new System.Drawing.Point(509, 660);
             armyControlsLabel.Name = "ArmyControlsLabel";
-            armyControlsLabel.Size = new System.Drawing.Size(152, 30);
             armyControlsLabel.TabIndex = 229;
             armyControlsLabel.Text = "Army Controls";
             // hideBannersCheckBox
-            hideBannersCheckBox.AutoSize = true;
-            hideBannersCheckBox.Location = new System.Drawing.Point(599, 583);
             hideBannersCheckBox.Name = "HideBannersCheckBox";
-            hideBannersCheckBox.Size = new System.Drawing.Size(142, 29);
             hideBannersCheckBox.TabIndex = 228;
             hideBannersCheckBox.Text = "Hide Banners";
             hideBannersCheckBox.UseVisualStyleBackColor = true;
             // resourcePileCheckBox
-            resourcePileCheckBox.AutoSize = true;
-            resourcePileCheckBox.Location = new System.Drawing.Point(599, 548);
             resourcePileCheckBox.Name = "ResourcePileCheckBox";
-            resourcePileCheckBox.Size = new System.Drawing.Size(200, 29);
             resourcePileCheckBox.TabIndex = 227;
             resourcePileCheckBox.Text = "Infinite Resource Pile";
             resourcePileCheckBox.UseVisualStyleBackColor = true;
             // mineResourceCheckBox
-            mineResourceCheckBox.AutoSize = true;
-            mineResourceCheckBox.Location = new System.Drawing.Point(599, 513);
             mineResourceCheckBox.Name = "MineResourceCheckBox";
-            mineResourceCheckBox.Size = new System.Drawing.Size(196, 29);
             mineResourceCheckBox.TabIndex = 226;
             mineResourceCheckBox.Text = "Halt Mine Depletion";
             mineResourceCheckBox.UseVisualStyleBackColor = true;
             // wonderCheckBox
-            wonderCheckBox.AutoSize = true;
-            wonderCheckBox.Location = new System.Drawing.Point(599, 478);
             wonderCheckBox.Name = "WonderCheckBox";
-            wonderCheckBox.Size = new System.Drawing.Size(273, 29);
             wonderCheckBox.TabIndex = 225;
             wonderCheckBox.Text = "Use Wonders Without Charge";
             wonderCheckBox.UseVisualStyleBackColor = true;
             // femaleSoldiersCheckBox
-            femaleSoldiersCheckBox.AutoSize = true;
-            femaleSoldiersCheckBox.Location = new System.Drawing.Point(366, 583);
             femaleSoldiersCheckBox.Name = "FemaleSoldiersCheckBox";
-            femaleSoldiersCheckBox.Size = new System.Drawing.Size(162, 29);
             femaleSoldiersCheckBox.TabIndex = 224;
             femaleSoldiersCheckBox.Text = "Female Soldiers";
             femaleSoldiersCheckBox.UseVisualStyleBackColor = true;
             // streetCheckBox
-            streetCheckBox.AutoSize = true;
-            streetCheckBox.Location = new System.Drawing.Point(366, 548);
             streetCheckBox.Name = "StreetCheckBox";
-            streetCheckBox.Size = new System.Drawing.Size(210, 29);
             streetCheckBox.TabIndex = 223;
             streetCheckBox.Text = "Perfect Shaped Roads";
             streetCheckBox.UseVisualStyleBackColor = true;
             // tributeDecrementButton
             tributeDecrementButton.BackColor = System.Drawing.SystemColors.Highlight;
             tributeDecrementButton.ForeColor = System.Drawing.SystemColors.HighlightText;
-            tributeDecrementButton.Location = new System.Drawing.Point(688, 338);
             tributeDecrementButton.Name = "TributeDecrementButton";
-            tributeDecrementButton.Size = new System.Drawing.Size(97, 37);
             tributeDecrementButton.TabIndex = 222;
             tributeDecrementButton.Text = "Withdraw";
             tributeDecrementButton.UseVisualStyleBackColor = false;
             // influenceCheckBox
-            influenceCheckBox.AutoSize = true;
-            influenceCheckBox.Location = new System.Drawing.Point(366, 513);
             influenceCheckBox.Name = "InfluenceCheckBox";
-            influenceCheckBox.Size = new System.Drawing.Size(165, 29);
             influenceCheckBox.TabIndex = 221;
             influenceCheckBox.Text = "Global Influence";
             influenceCheckBox.UseVisualStyleBackColor = true;
             // birthCheckBox
-            birthCheckBox.AutoSize = true;
-            birthCheckBox.Location = new System.Drawing.Point(366, 478);
             birthCheckBox.Name = "BirthCheckBox";
-            birthCheckBox.Size = new System.Drawing.Size(150, 29);
             birthCheckBox.TabIndex = 220;
             birthCheckBox.Text = "Constant Birth";
             birthCheckBox.UseVisualStyleBackColor = true;
             // impressivenessPlusLabel
-            impressivenessPlusLabel.AutoSize = true;
-            impressivenessPlusLabel.Location = new System.Drawing.Point(722, 225);
             impressivenessPlusLabel.Name = "ImpressivenessPlusLabel";
-            impressivenessPlusLabel.Size = new System.Drawing.Size(24, 25);
             impressivenessPlusLabel.TabIndex = 219;
             impressivenessPlusLabel.Text = "+";
             // manaPlusLabel
-            manaPlusLabel.AutoSize = true;
-            manaPlusLabel.Location = new System.Drawing.Point(722, 138);
             manaPlusLabel.Name = "ManaPlusLabel";
-            manaPlusLabel.Size = new System.Drawing.Size(24, 25);
             manaPlusLabel.TabIndex = 218;
             manaPlusLabel.Text = "+";
             // playerAlignmentPlusLabel
-            playerAlignmentPlusLabel.AutoSize = true;
-            playerAlignmentPlusLabel.Location = new System.Drawing.Point(722, 62);
             playerAlignmentPlusLabel.Name = "PlayerAlignmentPlusLabel";
-            playerAlignmentPlusLabel.Size = new System.Drawing.Size(24, 25);
             playerAlignmentPlusLabel.TabIndex = 217;
             playerAlignmentPlusLabel.Text = "+";
             // creatureHairPlusLabel
-            creatureHairPlusLabel.AutoSize = true;
-            creatureHairPlusLabel.Location = new System.Drawing.Point(1278, 83);
             creatureHairPlusLabel.Name = "CreatureHairPlusLabel";
-            creatureHairPlusLabel.Size = new System.Drawing.Size(24, 25);
             creatureHairPlusLabel.TabIndex = 216;
             creatureHairPlusLabel.Text = "+";
             // creatureFatnessPlusLabel
-            creatureFatnessPlusLabel.AutoSize = true;
-            creatureFatnessPlusLabel.Location = new System.Drawing.Point(1178, 83);
             creatureFatnessPlusLabel.Name = "CreatureFatnessPlusLabel";
-            creatureFatnessPlusLabel.Size = new System.Drawing.Size(24, 25);
             creatureFatnessPlusLabel.TabIndex = 215;
             creatureFatnessPlusLabel.Text = "+";
             // creatureMusclePlusLabel
-            creatureMusclePlusLabel.AutoSize = true;
-            creatureMusclePlusLabel.Location = new System.Drawing.Point(1078, 83);
             creatureMusclePlusLabel.Name = "CreatureMusclePlusLabel";
-            creatureMusclePlusLabel.Size = new System.Drawing.Size(24, 25);
             creatureMusclePlusLabel.TabIndex = 214;
             creatureMusclePlusLabel.Text = "+";
             // creatureSizePlusLabel
-            creatureSizePlusLabel.AutoSize = true;
-            creatureSizePlusLabel.Location = new System.Drawing.Point(978, 83);
             creatureSizePlusLabel.Name = "CreatureSizePlusLabel";
-            creatureSizePlusLabel.Size = new System.Drawing.Size(24, 25);
             creatureSizePlusLabel.TabIndex = 213;
             creatureSizePlusLabel.Text = "+";
             // creatureAlignmentPlusLabel
-            creatureAlignmentPlusLabel.AutoSize = true;
-            creatureAlignmentPlusLabel.Location = new System.Drawing.Point(878, 83);
             creatureAlignmentPlusLabel.Name = "CreatureAlignmentPlusLabel";
-            creatureAlignmentPlusLabel.Size = new System.Drawing.Size(24, 25);
             creatureAlignmentPlusLabel.TabIndex = 212;
             creatureAlignmentPlusLabel.Text = "+";
             // impressCheckBox
-            impressCheckBox.AutoSize = true;
-            impressCheckBox.Location = new System.Drawing.Point(752, 249);
             impressCheckBox.Name = "ImpressCheckBox";
-            impressCheckBox.Size = new System.Drawing.Size(74, 29);
             impressCheckBox.TabIndex = 211;
             impressCheckBox.Text = "Lock";
             impressCheckBox.UseVisualStyleBackColor = true;
             // impressLabel
-            impressLabel.AutoSize = true;
-            impressLabel.Location = new System.Drawing.Point(497, 225);
             impressLabel.Name = "ImpressLabel";
-            impressLabel.Size = new System.Drawing.Size(132, 25);
             impressLabel.TabIndex = 210;
             impressLabel.Text = "Impressiveness";
             // impressTrackBar
-            impressTrackBar.Location = new System.Drawing.Point(366, 251);
             impressTrackBar.Maximum = 100000;
             impressTrackBar.Name = "ImpressTrackBar";
-            impressTrackBar.AutoSize = false;
-            impressTrackBar.Size = new System.Drawing.Size(380, 42);
             impressTrackBar.TabIndex = 209;
             impressTrackBar.TickFrequency = 5000;
             // manaCheckBox
-            manaCheckBox.AutoSize = true;
-            manaCheckBox.Location = new System.Drawing.Point(752, 166);
             manaCheckBox.Name = "ManaCheckBox";
-            manaCheckBox.Size = new System.Drawing.Size(74, 29);
             manaCheckBox.TabIndex = 208;
             manaCheckBox.Text = "Lock";
             manaCheckBox.UseVisualStyleBackColor = true;
             // playerAlignmentCheckBox
-            playerAlignmentCheckBox.AutoSize = true;
-            playerAlignmentCheckBox.Location = new System.Drawing.Point(752, 90);
             playerAlignmentCheckBox.Name = "PlayerAlignmentCheckBox";
-            playerAlignmentCheckBox.Size = new System.Drawing.Size(74, 29);
             playerAlignmentCheckBox.TabIndex = 207;
             playerAlignmentCheckBox.Text = "Lock";
             playerAlignmentCheckBox.UseVisualStyleBackColor = true;
             // creatureFatnessLabel
-            creatureFatnessLabel.AutoSize = true;
-            creatureFatnessLabel.Location = new System.Drawing.Point(1188, 281);
             creatureFatnessLabel.Name = "CreatureFatnessLabel";
-            creatureFatnessLabel.Size = new System.Drawing.Size(70, 25);
             creatureFatnessLabel.TabIndex = 206;
             creatureFatnessLabel.Text = "Fatness";
             // creatureFatnessTrackBar
-            creatureFatnessTrackBar.Location = new System.Drawing.Point(1203, 83);
             creatureFatnessTrackBar.Maximum = 100;
             creatureFatnessTrackBar.Name = "CreatureFatnessTrackBar";
             creatureFatnessTrackBar.Orientation = System.Windows.Forms.Orientation.Vertical;
-            creatureFatnessTrackBar.Size = new System.Drawing.Size(69, 195);
             creatureFatnessTrackBar.TabIndex = 205;
             creatureFatnessTrackBar.TickFrequency = 25;
             // tributeIncrementButton
             tributeIncrementButton.BackColor = System.Drawing.SystemColors.Highlight;
             tributeIncrementButton.ForeColor = System.Drawing.SystemColors.HighlightText;
-            tributeIncrementButton.Location = new System.Drawing.Point(599, 338);
             tributeIncrementButton.Name = "TributeIncrementButton";
-            tributeIncrementButton.Size = new System.Drawing.Size(83, 37);
             tributeIncrementButton.TabIndex = 204;
             tributeIncrementButton.Text = "Deposit";
             tributeIncrementButton.UseVisualStyleBackColor = false;
             // tributeTextBox
             tributeTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            tributeTextBox.Location = new System.Drawing.Point(366, 341);
             tributeTextBox.Margin = new System.Windows.Forms.Padding(3, 3, 3, 8);
             tributeTextBox.Name = "TributeTextBox";
-            tributeTextBox.Size = new System.Drawing.Size(227, 31);
             tributeTextBox.TabIndex = 203;
             // tributeLabel
-            tributeLabel.AutoSize = true;
-            tributeLabel.Location = new System.Drawing.Point(412, 306);
             tributeLabel.Name = "TributeLabel";
-            tributeLabel.Size = new System.Drawing.Size(135, 25);
             tributeLabel.TabIndex = 202;
             tributeLabel.Text = "Tribute (Money)";
             // playerColourComboBox
             playerColourComboBox.FormattingEnabled = true;
             playerColourComboBox.Items.AddRange(new object[] { "Green", "Red", "Purple", "Sky Blue" });
-            playerColourComboBox.Location = new System.Drawing.Point(599, 427);
             playerColourComboBox.Name = "PlayerColourComboBox";
-            playerColourComboBox.Size = new System.Drawing.Size(227, 33);
             playerColourComboBox.TabIndex = 201;
             // creatureChangerComboBox
             creatureChangerComboBox.FormattingEnabled = true;
             creatureChangerComboBox.Items.AddRange(new object[] { "Ape", "Cow", "Tiger", "Wolf", "Lion", "Gorilla", "Turtle", "Zombie Ape", "Jaguar", "Remove Creature" });
-            creatureChangerComboBox.Location = new System.Drawing.Point(1217, 731);
             creatureChangerComboBox.Name = "CreatureChangerComboBox";
-            creatureChangerComboBox.Size = new System.Drawing.Size(255, 33);
             creatureChangerComboBox.TabIndex = 200;
             creatureChangerComboBox.Text = "Type";
             // tribeTypeComboBox
             tribeTypeComboBox.FormattingEnabled = true;
             tribeTypeComboBox.Items.AddRange(new object[] { "Tribe Aztec", "Tribe Japanese", "Tribe Egyptians", "Tribe Greek", "Tribe Norse" });
-            tribeTypeComboBox.Location = new System.Drawing.Point(366, 427);
             tribeTypeComboBox.Name = "TribeTypeComboBox";
-            tribeTypeComboBox.Size = new System.Drawing.Size(227, 33);
             tribeTypeComboBox.TabIndex = 199;
             // creatureHairLabel
-            creatureHairLabel.AutoSize = true;
-            creatureHairLabel.Location = new System.Drawing.Point(1269, 281);
             creatureHairLabel.Name = "CreatureHairLabel";
-            creatureHairLabel.Size = new System.Drawing.Size(103, 25);
             creatureHairLabel.TabIndex = 198;
             creatureHairLabel.Text = "Hair Length";
             // creatureHairTrackBar
-            creatureHairTrackBar.Location = new System.Drawing.Point(1303, 83);
             creatureHairTrackBar.Maximum = 300;
             creatureHairTrackBar.Name = "CreatureHairTrackBar";
             creatureHairTrackBar.Orientation = System.Windows.Forms.Orientation.Vertical;
-            creatureHairTrackBar.Size = new System.Drawing.Size(69, 192);
             creatureHairTrackBar.SmallChange = 5;
             creatureHairTrackBar.TabIndex = 197;
             creatureHairTrackBar.TickFrequency = 75;
             // creatureStrengthTrackBar
-            creatureStrengthTrackBar.Location = new System.Drawing.Point(1103, 83);
             creatureStrengthTrackBar.Maximum = 100;
             creatureStrengthTrackBar.Name = "CreatureStrengthTrackBar";
             creatureStrengthTrackBar.Orientation = System.Windows.Forms.Orientation.Vertical;
-            creatureStrengthTrackBar.Size = new System.Drawing.Size(69, 195);
             creatureStrengthTrackBar.SmallChange = 5;
             creatureStrengthTrackBar.TabIndex = 196;
             creatureStrengthTrackBar.TickFrequency = 25;
             // creatureMuscleLabel
-            creatureMuscleLabel.AutoSize = true;
-            creatureMuscleLabel.Location = new System.Drawing.Point(1087, 281);
             creatureMuscleLabel.Name = "CreatureMuscleLabel";
-            creatureMuscleLabel.Size = new System.Drawing.Size(67, 25);
             creatureMuscleLabel.TabIndex = 195;
             creatureMuscleLabel.Text = "Muscle";
             // creatureSizeTrackBar
-            creatureSizeTrackBar.Location = new System.Drawing.Point(1003, 83);
             creatureSizeTrackBar.Maximum = 100;
             creatureSizeTrackBar.Minimum = 35;
             creatureSizeTrackBar.Name = "CreatureSizeTrackBar";
             creatureSizeTrackBar.Orientation = System.Windows.Forms.Orientation.Vertical;
-            creatureSizeTrackBar.Size = new System.Drawing.Size(69, 195);
             creatureSizeTrackBar.SmallChange = 5;
             creatureSizeTrackBar.TabIndex = 194;
             creatureSizeTrackBar.TickFrequency = 15;
             creatureSizeTrackBar.Value = 35;
             // creatureSizeLabel
-            creatureSizeLabel.AutoSize = true;
-            creatureSizeLabel.Location = new System.Drawing.Point(1003, 281);
             creatureSizeLabel.Name = "CreatureSizeLabel";
-            creatureSizeLabel.Size = new System.Drawing.Size(43, 25);
             creatureSizeLabel.TabIndex = 193;
             creatureSizeLabel.Text = "Size";
             // creatureAlignmentLabel
-            creatureAlignmentLabel.AutoSize = true;
-            creatureAlignmentLabel.Location = new System.Drawing.Point(878, 281);
             creatureAlignmentLabel.Name = "CreatureAlignmentLabel";
-            creatureAlignmentLabel.Size = new System.Drawing.Size(94, 25);
             creatureAlignmentLabel.TabIndex = 192;
             creatureAlignmentLabel.Text = "Alignment";
             // creatureAlignmentTrackBar
-            creatureAlignmentTrackBar.Location = new System.Drawing.Point(903, 83);
             creatureAlignmentTrackBar.Maximum = 100;
             creatureAlignmentTrackBar.Minimum = -100;
             creatureAlignmentTrackBar.Name = "CreatureAlignmentTrackBar";
             creatureAlignmentTrackBar.Orientation = System.Windows.Forms.Orientation.Vertical;
-            creatureAlignmentTrackBar.Size = new System.Drawing.Size(69, 195);
             creatureAlignmentTrackBar.SmallChange = 5;
             creatureAlignmentTrackBar.TabIndex = 191;
             creatureAlignmentTrackBar.TickFrequency = 50;
             // creatureControlLabel
-            creatureControlLabel.AutoSize = true;
-            creatureControlLabel.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            creatureControlLabel.Location = new System.Drawing.Point(1087, 9);
             creatureControlLabel.Name = "CreatureControlLabel";
-            creatureControlLabel.Size = new System.Drawing.Size(184, 30);
             creatureControlLabel.TabIndex = 190;
             creatureControlLabel.Text = "Creature Controls";
             // playerColourLabel
-            playerColourLabel.AutoSize = true;
-            playerColourLabel.Location = new System.Drawing.Point(650, 392);
             playerColourLabel.Name = "PlayerColourLabel";
-            playerColourLabel.Size = new System.Drawing.Size(117, 25);
             playerColourLabel.TabIndex = 189;
             playerColourLabel.Text = "Player Colour";
             // tribeTypeLabel
-            tribeTypeLabel.AutoSize = true;
-            tribeTypeLabel.Location = new System.Drawing.Point(422, 392);
             tribeTypeLabel.Name = "TribeTypeLabel";
-            tribeTypeLabel.Size = new System.Drawing.Size(151, 25);
             tribeTypeLabel.TabIndex = 188;
             tribeTypeLabel.Text = "Player Tribe";
             // manaLabel
-            manaLabel.AutoSize = true;
-            manaLabel.Location = new System.Drawing.Point(532, 138);
             manaLabel.Name = "ManaLabel";
-            manaLabel.Size = new System.Drawing.Size(56, 25);
             manaLabel.TabIndex = 187;
             manaLabel.Text = "Mana";
             // manaTrackBar
             manaTrackBar.LargeChange = 100;
-            manaTrackBar.Location = new System.Drawing.Point(366, 165);
             manaTrackBar.Maximum = 50000;
             manaTrackBar.Name = "ManaTrackBar";
-            manaTrackBar.AutoSize = false;
-            manaTrackBar.Size = new System.Drawing.Size(380, 42);
             manaTrackBar.SmallChange = 100;
             manaTrackBar.TabIndex = 186;
             manaTrackBar.TickFrequency = 2000;
             // alignmentLabel
-            alignmentLabel.AutoSize = true;
-            alignmentLabel.Location = new System.Drawing.Point(509, 62);
             alignmentLabel.Name = "AlignmentLabel";
-            alignmentLabel.Size = new System.Drawing.Size(94, 25);
             alignmentLabel.TabIndex = 185;
             alignmentLabel.Text = "Alignment";
             // playerLabel
-            playerLabel.AutoSize = true;
-            playerLabel.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            playerLabel.Location = new System.Drawing.Point(481, 9);
             playerLabel.Name = "PlayerLabel";
-            playerLabel.Size = new System.Drawing.Size(159, 30);
             playerLabel.TabIndex = 184;
             playerLabel.Text = "Player Controls";
             // playerAlignmentTrackBar
-            playerAlignmentTrackBar.Location = new System.Drawing.Point(366, 90);
             playerAlignmentTrackBar.Maximum = 100;
             playerAlignmentTrackBar.Minimum = -100;
             playerAlignmentTrackBar.Name = "PlayerAlignmentTrackBar";
             playerAlignmentTrackBar.RightToLeftLayout = true;
-            playerAlignmentTrackBar.AutoSize = false;
-            playerAlignmentTrackBar.Size = new System.Drawing.Size(380, 42);
             playerAlignmentTrackBar.SmallChange = 5;
             playerAlignmentTrackBar.TabIndex = 183;
             playerAlignmentTrackBar.TickFrequency = 8;
             // entityTypeComboBox
             entityTypeComboBox.DropDownWidth = 400;
             entityTypeComboBox.FormattingEnabled = true;
-            entityTypeComboBox.Location = new System.Drawing.Point(890, 812);
             entityTypeComboBox.Name = "EntityTypeComboBox";
-            entityTypeComboBox.Size = new System.Drawing.Size(255, 33);
             entityTypeComboBox.TabIndex = 272;
             entityTypeComboBox.Text = "Type";
             // entityGenusComboBox
             entityGenusComboBox.DropDownWidth = 400;
             entityGenusComboBox.FormattingEnabled = true;
-            entityGenusComboBox.Location = new System.Drawing.Point(890, 851);
             entityGenusComboBox.Name = "EntityGenusComboBox";
-            entityGenusComboBox.Size = new System.Drawing.Size(255, 33);
             entityGenusComboBox.TabIndex = 273;
             entityGenusComboBox.Text = "Genus";
             // entityOwnerComboBox
             entityOwnerComboBox.FormattingEnabled = true;
             entityOwnerComboBox.Items.AddRange(new object[] { "Player", "AI_1 (Enemy)", "AI_2", "AI_3", "AI_4" });
-            entityOwnerComboBox.Location = new System.Drawing.Point(890, 890);
             entityOwnerComboBox.Name = "EntityOwnerComboBox";
-            entityOwnerComboBox.Size = new System.Drawing.Size(255, 33);
             entityOwnerComboBox.TabIndex = 274;
             entityOwnerComboBox.Text = "Owner";
             // entityCreateButton
             entityCreateButton.BackColor = System.Drawing.SystemColors.Highlight;
             entityCreateButton.ForeColor = System.Drawing.SystemColors.HighlightText;
-            entityCreateButton.Location = new System.Drawing.Point(890, 929);
             entityCreateButton.Name = "EntityCreateButton";
-            entityCreateButton.Size = new System.Drawing.Size(255, 37);
             entityCreateButton.TabIndex = 275;
             entityCreateButton.Text = "Create";
             entityCreateButton.UseVisualStyleBackColor = false;
             // freezeTimeCheckBox
-            freezeTimeCheckBox.AutoSize = true;
-            freezeTimeCheckBox.Location = new System.Drawing.Point(599, 618);
             freezeTimeCheckBox.Name = "FreezeTimeCheckBox";
-            freezeTimeCheckBox.Size = new System.Drawing.Size(182, 29);
             freezeTimeCheckBox.TabIndex = 276;
             freezeTimeCheckBox.Text = "Freeze Game Time";
             freezeTimeCheckBox.UseVisualStyleBackColor = true;
             // objectCreationLabel
-            objectCreationLabel.AutoSize = true;
-            objectCreationLabel.Location = new System.Drawing.Point(929, 777);
             objectCreationLabel.Name = "ObjectCreationLabel";
-            objectCreationLabel.Size = new System.Drawing.Size(173, 25);
             objectCreationLabel.TabIndex = 277;
             objectCreationLabel.Text = "Object Creation";
             // abodeRotateDeleteCheckedListBox
@@ -1483,15 +1094,10 @@ namespace Bw2.GodsTool
             abodeRotateDeleteCheckedListBox.IntegralHeight = false;
             abodeRotateDeleteCheckedListBox.FormattingEnabled = true;
             abodeRotateDeleteCheckedListBox.Items.AddRange(new object[] { "Rotate under hand", "Delete under hand" });
-            abodeRotateDeleteCheckedListBox.Location = new System.Drawing.Point(890, 698);
             abodeRotateDeleteCheckedListBox.Name = "AbodeRotateDeleteCheckedListBox";
-            abodeRotateDeleteCheckedListBox.Size = new System.Drawing.Size(255, 72);
             abodeRotateDeleteCheckedListBox.TabIndex = 278;
             // visualEffectCreationLabel
-            visualEffectCreationLabel.AutoSize = true;
-            visualEffectCreationLabel.Location = new System.Drawing.Point(1252, 777);
             visualEffectCreationLabel.Name = "VisualEffectCreationLabel";
-            visualEffectCreationLabel.Size = new System.Drawing.Size(178, 25);
             visualEffectCreationLabel.TabIndex = 279;
             visualEffectCreationLabel.Text = "Visual Effect Creation";
             // visualEffectTypeComboBox
@@ -1499,41 +1105,30 @@ namespace Bw2.GodsTool
             visualEffectTypeComboBox.DropDownWidth = 450;
             visualEffectTypeComboBox.FormattingEnabled = true;
             visualEffectTypeComboBox.IntegralHeight = false;
-            visualEffectTypeComboBox.Location = new System.Drawing.Point(1217, 812);
             visualEffectTypeComboBox.Name = "VisualEffectTypeComboBox";
-            visualEffectTypeComboBox.Size = new System.Drawing.Size(255, 33);
             visualEffectTypeComboBox.TabIndex = 280;
             visualEffectTypeComboBox.Text = "Type";
             // visualEffectScaleComboBox
             visualEffectScaleComboBox.FormattingEnabled = true;
             visualEffectScaleComboBox.Items.AddRange(new object[] { "1" });
-            visualEffectScaleComboBox.Location = new System.Drawing.Point(1217, 851);
             visualEffectScaleComboBox.Name = "VisualEffectScaleComboBox";
-            visualEffectScaleComboBox.Size = new System.Drawing.Size(255, 33);
             visualEffectScaleComboBox.TabIndex = 281;
             visualEffectScaleComboBox.Text = "Scale";
             // visualEffectDurationComboBox
             visualEffectDurationComboBox.FormattingEnabled = true;
             visualEffectDurationComboBox.Items.AddRange(new object[] { "5" });
-            visualEffectDurationComboBox.Location = new System.Drawing.Point(1217, 890);
             visualEffectDurationComboBox.Name = "VisualEffectDurationComboBox";
-            visualEffectDurationComboBox.Size = new System.Drawing.Size(255, 33);
             visualEffectDurationComboBox.TabIndex = 282;
             visualEffectDurationComboBox.Text = "Duration (seconds)";
             // createVisualEffectButton
             createVisualEffectButton.BackColor = System.Drawing.SystemColors.Highlight;
             createVisualEffectButton.ForeColor = System.Drawing.SystemColors.HighlightText;
-            createVisualEffectButton.Location = new System.Drawing.Point(1217, 929);
             createVisualEffectButton.Name = "CreateVisualEffectButton";
-            createVisualEffectButton.Size = new System.Drawing.Size(255, 37);
             createVisualEffectButton.TabIndex = 283;
             createVisualEffectButton.Text = "Create";
             createVisualEffectButton.UseVisualStyleBackColor = false;
             // creatureChangerLabel
-            creatureChangerLabel.AutoSize = true;
-            creatureChangerLabel.Location = new System.Drawing.Point(1269, 696);
             creatureChangerLabel.Name = "CreatureChangerLabel";
-            creatureChangerLabel.Size = new System.Drawing.Size(149, 25);
             creatureChangerLabel.TabIndex = 284;
             creatureChangerLabel.Text = "Creature Changer";
             // statusPanel
@@ -1543,45 +1138,35 @@ namespace Bw2.GodsTool
             statusPanel.Controls.Add(connectionPictureBox);
             statusPanel.Controls.Add(notificationLabel);
             statusPanel.Controls.Add(twoEdgePictureBox);
-            statusPanel.Location = new System.Drawing.Point(348, 977);
-            statusPanel.Name = "statusPanel";
-            statusPanel.Size = new System.Drawing.Size(1146, 44);
+            statusPanel.Name = "StatusPanel";
             statusPanel.TabIndex = 285;
             // connectionPictureBox
             connectionPictureBox.BackColor = System.Drawing.Color.Transparent;
             connectionPictureBox.Image = artwork.Get("Offline");
-            connectionPictureBox.Location = new System.Drawing.Point(1097, 0);
             connectionPictureBox.Name = "SiteConnectionPictureBox";
-            connectionPictureBox.Size = new System.Drawing.Size(43, 45);
             connectionPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             connectionPictureBox.TabIndex = 292;
             connectionPictureBox.TabStop = false;
             // notificationLabel
-            notificationLabel.AutoSize = true;
             notificationLabel.BackColor = System.Drawing.Color.Transparent;
-            notificationLabel.Location = new System.Drawing.Point(22, 10);
             notificationLabel.Name = "NotificationLabel";
-            notificationLabel.Size = new System.Drawing.Size(150, 25);
             notificationLabel.TabIndex = 1;
             notificationLabel.TabStop = true;
             notificationLabel.Text = "Load a land and enable cheats to connect.";
             notificationLabel.Visible = true;
             // questionMarkPictureBox
             questionMarkPictureBox.Image = artwork.Get("Hint");
-            questionMarkPictureBox.Location = new System.Drawing.Point(486, 624);
             questionMarkPictureBox.Name = "QuestionMarkPictureBox";
-            questionMarkPictureBox.Size = new System.Drawing.Size(30, 20);
             questionMarkPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             questionMarkPictureBox.TabIndex = 286;
             questionMarkPictureBox.TabStop = false;
             hints.SetToolTip(questionMarkPictureBox, "Hold left Shift and click to call lightning.");
             // MainForm
-            AutoScaleDimensions = new System.Drawing.SizeF(144F, 144F);
-            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            AutoScroll = true;
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            AutoScroll = false;
             Font = new System.Drawing.Font("Segoe UI", 9F);
             BackColor = System.Drawing.SystemColors.Menu;
-            ClientSize = new System.Drawing.Size(1494, 1021);
+            ClientSize = new System.Drawing.Size(998, 683);
             Controls.Add(abodeRotateDeleteCheckedListBox);
             Controls.Add(tribeTypeLabel);
             Controls.Add(questionMarkPictureBox);
@@ -1728,14 +1313,12 @@ namespace Bw2.GodsTool
             gameControlsLabel = new System.Windows.Forms.Label
             {
                 Text = "Game Controls", Name = "GameControlsLabel", AutoSize = false,
-                Size = new System.Drawing.Size(348, 37), TextAlign = System.Drawing.ContentAlignment.MiddleCenter,
-                Font = new System.Drawing.Font("Segoe UI", 11F)
+                TextAlign = System.Drawing.ContentAlignment.MiddleCenter
             };
             Controls.Add(gameControlsLabel);
             saveProfileButton = new System.Windows.Forms.Button
             {
-                Text = "Save profile", Name = "SaveProfileButton", Location = new System.Drawing.Point(176, 401),
-                Size = new System.Drawing.Size(164, 34), UseVisualStyleBackColor = true
+                Text = "Save profile", Name = "SaveProfileButton", UseVisualStyleBackColor = true
             };
             sidePanel.Controls.Add(saveProfileButton);
             ResumeLayout(false);

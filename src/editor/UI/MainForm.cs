@@ -76,25 +76,6 @@ internal sealed partial class MainForm : Form
         Notify("Load a land, then select Enable Cheats.");
     }
 
-    protected override void OnLoad(EventArgs e)
-    {
-        base.OnLoad(e);
-        var edits = abodeRotateDeleteCheckedListBox;
-        edits.Height += edits.Items.Count * edits.GetItemRectangle(0).Height - edits.ClientSize.Height;
-        var workingArea = Screen.FromControl(this).WorkingArea.Size;
-        // The archived designer used 144 DPI. Measure its scaled controls after
-        // WinForms has applied the current font and DPI, including the footer.
-        AutoScrollPosition = Point.Empty;
-        AutoScroll = false;
-        var chrome = SizeFromClientSize(Size.Empty);
-        var width = Math.Max(statusPanel.Right, createVisualEffectButton.Right) + 2;
-        var height = Math.Max(sidePanel.Bottom, statusPanel.Bottom) + 2;
-        Size = new Size(Math.Min(width + chrome.Width, workingArea.Width),
-            Math.Min(height + chrome.Height, workingArea.Height));
-        AutoScroll = true;
-        CenterToScreen();
-    }
-
     protected override void OnFormClosing(FormClosingEventArgs e)
     {
         if (busy) { e.Cancel = true; Notify("Waiting for the game connection to finish."); return; }
