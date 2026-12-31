@@ -5,6 +5,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Media;
+using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
 using NUnit.Framework;
@@ -19,15 +20,47 @@ public class EditorRegressionTests
     {
         var assembly = typeof(MainForm).Assembly;
         var clips = assembly.GetManifestResourceNames().Where(n => n.EndsWith(".wav")).ToArray();
-        Assert.That(clips, Has.Length.EqualTo(8));
+        Assert.That(clips, Is.EquivalentTo(new[]
+        {
+            "Advisors.BW2T_HELP_TEXT_EVIL_INTERRUPTION_14.wav",
+            "Advisors.BW2T_HELP_TEXT_GUIDANCE_BATTLE_ALERT_WINNING_EA_02.wav",
+            "Advisors.BW2T_HELP_TEXT_GUIDANCE_BATTLE_ALERT_WINNING_EA_08.wav",
+            "Advisors.BW2T_HELP_TEXT_GUIDANCE_KILLING_EA_08.wav",
+            "Advisors.BW2T_HELP_TEXT_INTERRUPTION_01.wav",
+            "Advisors.BW2T_HELP_TEXT_INTERRUPTION_02.wav",
+            "Advisors.BW2T_HELP_TEXT_INTERRUPTION_06.wav",
+            "Advisors.BW2T_HELP_TEXT_INTERRUPTION_25.wav",
+        }));
         foreach (var name in clips)
         {
-            Assert.That(name, Does.Not.Contain("INTERRUPTION_22"));
             using var stream = assembly.GetManifestResourceStream(name)!;
             using var player = new SoundPlayer(stream);
             player.Load();
             Assert.That(player.IsLoadCompleted, Is.True, name);
         }
+    }
+
+    [Test]
+    public void ClickingAdvisorsPlaysDifferentLinesWithoutOpeningHelp()
+    {
+        Application.EnableVisualStyles();
+        string path = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
+        var played = new List<byte[]>();
+        using var form = new MainForm(path, path, player =>
+        {
+            using var copy = new MemoryStream();
+            player.Stream.Position = 0;
+            player.Stream.CopyTo(copy);
+            played.Add(copy.ToArray());
+        });
+        var picture = form.Controls.Find("AdvisorsPictureBox", true).Single();
+        var click = typeof(Control).GetMethod("OnClick", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        for (int i = 0; i < 4; i++)
+            click.Invoke(picture, new object[] { EventArgs.Empty });
+        Assert.That(played, Has.Count.EqualTo(4));
+        for (int i = 1; i < played.Count; ++i)
+            Assert.That(played[i], Is.Not.EqualTo(played[i - 1]));
+        Assert.That(Directory.Exists(path), Is.False);
     }
 
     private static IEnumerable<string> Collisions(Control parent)

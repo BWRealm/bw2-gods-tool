@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Media;
 using System.Windows.Forms;
 
 namespace Bw2.GodsTool;
@@ -22,7 +23,7 @@ internal sealed partial class MainForm : Form
     private GameSettings? profiles;
     private Form? diagnostics;
 
-    internal MainForm(string gameRoot, string? userRoot = null)
+    internal MainForm(string gameRoot, string? userRoot = null, Action<SoundPlayer>? playAdvisor = null)
     {
         this.gameRoot = gameRoot;
         localRoot = userRoot ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
@@ -40,6 +41,9 @@ internal sealed partial class MainForm : Form
         notificationLabel.LinkBehavior = LinkBehavior.NeverUnderline;
         notificationLabel.LinkColor = Color.Black;
         notificationLabel.LinkArea = new LinkArea(0, 0);
+        var voices = new AdvisorVoices(playAdvisor);
+        components.Add(voices);
+        advisorsPictureBox.Click += (_, _) => Guard(voices.Play);
         EnableMenus();
         LoadPreferences();
         SetTheme(dark);
@@ -115,14 +119,14 @@ internal sealed partial class MainForm : Form
         darkModeButton.Click += (_, _) => { SetTheme(!dark); Menu(null); };
         aboutButton.Click += (_, _) => { Menu(null); ShowAbout(); };
         keyMapButton.Click += (_, _) => { Menu(null); ShowShortcuts(); };
-        advisorsPictureBox.Click += (_, _) => ShowShortcuts();
         siteLinkLabel.LinkClicked += (_, _) => Open("https://bwrealm.net/");
         websitePicture.Click += (_, _) => Open("https://bwrealm.net/");
         discordPicture.Click += (_, _) => Open("https://discord.gg/EtmRWXCWf3");
         youtubePicture.Click += (_, _) => Open("https://www.youtube.com/results?search_query=BWRealm+Egerion");
         foreach (var picture in new[] { advisorsPictureBox, websitePicture, discordPicture, youtubePicture })
             picture.Cursor = Cursors.Hand;
-        hints.SetToolTip(advisorsPictureBox, "Hotkey map");
+        advisorsPictureBox.AccessibleName = "Play an advisor voice";
+        hints.SetToolTip(advisorsPictureBox, advisorsPictureBox.AccessibleName);
         hints.SetToolTip(abodeRotateDeleteCheckedListBox, "Rotate or delete the abode under the hand until unchecked.");
         debugModeCheckBox.Click += (_, _) => ToggleDiagnostics();
     }

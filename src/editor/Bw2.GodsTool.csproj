@@ -11,6 +11,7 @@
   <ItemGroup>
     <InternalsVisibleTo Include="Bw2.GodsTool.Tests" />
     <EmbeddedResource Include="Resources/*.png" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Resources/Advisors/*.wav" LogicalName="Advisors.%(Filename)%(Extension)" />
     <Reference Include="System.Management" />
     <EmbeddedResource Include="$(BridgeDirectory)/Bw2.GodsTool.Native.dll" LogicalName="Bw2.GodsTool.Native.dll" />
     <EmbeddedResource Include="../../LICENSE" LogicalName="GPL.txt" />

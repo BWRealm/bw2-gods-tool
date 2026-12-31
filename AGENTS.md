@@ -1,6 +1,6 @@
 # Working on BW2 God's Tool
 
-Read CONTRIBUTING.md before editing. The WinForms editor and the native DLL ship together. Keep both x86 and preserve the Windows 7 SP1 baseline. Never commit game executables, extracted artwork, audio, save files, secrets or dumps.
+Read CONTRIBUTING.md before editing. The WinForms editor and the native DLL ship together. Keep both x86 and preserve the Windows 7 SP1 baseline. Never commit game executables, extracted artwork, save files, secrets or dumps. The only audio exception is the original eight advisor voice clips in src/editor/Resources/Advisors, approved by the maintainer for 0.7.1. Do not add other audio.
 
 ## Test-driven development
 
