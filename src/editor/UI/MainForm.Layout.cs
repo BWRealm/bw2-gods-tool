@@ -79,6 +79,13 @@ internal sealed partial class MainForm
             {
                 int x = X(cell.Left), y = Y(cell.Top);
                 int width = X(cell.Right) - x, height = Y(cell.Bottom) - y;
+                if (control is TrackBar { Orientation: Orientation.Vertical })
+                {
+                    // The native thumb stays 11 logical pixels from the leading edge.
+                    // The lock above it is centred in the first 24 pixels of this cell.
+                    x = X(cell.Left + 12) - 11 * DeviceDpi / 96;
+                    width = X(cell.Right) - x;
+                }
                 if (control.Parent == this) { x += scroll.X; y += scroll.Y; }
                 // Native single-line inputs choose their own height from the font.
                 if (control is ComboBox || control is TextBox)

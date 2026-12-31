@@ -54,10 +54,24 @@ public class EditorRegressionTests
             player.Stream.CopyTo(copy);
             played.Add(copy.ToArray());
         });
+        // A regression to ShowDialog would block an unattended test indefinitely.
+        bool openedDialog = false;
+        using var guard = new System.Windows.Forms.Timer { Interval = 100 };
+        guard.Tick += (_, _) =>
+        {
+            foreach (var dialog in Application.OpenForms.Cast<Form>().Where(f => f.Modal).ToArray())
+            {
+                openedDialog = true;
+                dialog.Close();
+            }
+        };
+        guard.Start();
         var picture = form.Controls.Find("AdvisorsPictureBox", true).Single();
         var click = typeof(Control).GetMethod("OnClick", BindingFlags.Instance | BindingFlags.NonPublic)!;
         for (int i = 0; i < 4; i++)
             click.Invoke(picture, new object[] { EventArgs.Empty });
+        guard.Stop();
+        Assert.That(openedDialog, Is.False);
         Assert.That(played, Has.Count.EqualTo(4));
         for (int i = 1; i < played.Count; ++i)
             Assert.That(played[i], Is.Not.EqualTo(played[i - 1]));
@@ -145,10 +159,14 @@ public class EditorRegressionTests
         host.Controls.Add(form);
         host.CreateControl();
         form.Show();
+        var preview = $"workspace-{width}";
         form.SetTheme(width == 1920);
+        width = width * form.DeviceDpi / 96;
+        height = height * form.DeviceDpi / 96;
+        host.Size = new Size(width, height);
         form.ClientSize = host.Size;
         form.PerformLayout();
-        Capture(form, $"workspace-{width}");
+        Capture(form, preview);
         Control Find(string name) => form.Controls.Find(name, true).Single();
         var collisions = Collisions(form).ToList();
         foreach (string menu in new[] { "File", "Options", "Help" })
