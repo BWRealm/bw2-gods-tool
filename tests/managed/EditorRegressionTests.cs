@@ -82,8 +82,17 @@ public class EditorRegressionTests
     private static void Capture(Form form, string name)
     {
         form.Refresh();
-        using var picture = new Bitmap(form.Width, form.Height);
-        form.DrawToBitmap(picture, new Rectangle(Point.Empty, form.Size));
+        // Windows limits the outer Form bitmap to the monitor's maximum tracking
+        // size. Render the real child controls individually for off-screen tests.
+        var size = form.TopLevel ? form.Size : form.ClientSize;
+        using var picture = new Bitmap(size.Width, size.Height);
+        if (form.TopLevel) form.DrawToBitmap(picture, new Rectangle(Point.Empty, size));
+        else
+        {
+            using (var graphics = Graphics.FromImage(picture)) graphics.Clear(form.BackColor);
+            foreach (var child in form.Controls.Cast<Control>().Reverse())
+                if (child.Visible) child.DrawToBitmap(picture, child.Bounds);
+        }
         picture.Save(Path.Combine(TestContext.CurrentContext.WorkDirectory, name + ".png"));
     }
 
@@ -143,15 +152,20 @@ public class EditorRegressionTests
             collisions.AddRange(Collisions(form).Select(problem => menu + " menu — " + problem));
             button.PerformClick();
         }
-        Assert.That(((TextBox)Find("ActiveDirectoryTextBox")).Multiline, Is.False,
-            "The game path should use a single line without scrollbars over the next button.");
         foreach (var issue in collisions) Console.WriteLine(issue);
         Assert.Multiple(() =>
         {
+            Assert.That(((TextBox)Find("ActiveDirectoryTextBox")).Multiline, Is.False,
+                "The game path should use a single line without scrollbars over the next button.");
+            foreach (var label in form.Controls.OfType<Label>())
+            {
+                var size = TextRenderer.MeasureText(label.Text, label.Font);
+                Assert.That(label.Width, Is.GreaterThanOrEqualTo(size.Width), label.Name + " should fit on a single line");
+            }
             Assert.That(form.ClientSize, Is.EqualTo(host.Size));
             Assert.That(collisions, Is.Empty);
-            Assert.That(Find("StatusPanel").Right, Is.InRange(width - 4, width));
-            Assert.That(Find("StatusPanel").Bottom, Is.InRange(height - 4, height));
+            Assert.That(Find("StatusPanel").Right, Is.EqualTo(width));
+            Assert.That(Find("StatusPanel").Bottom, Is.EqualTo(height));
             Assert.That(Find("CreateVisualEffectButton").Right, Is.GreaterThan(width * 0.95));
             Assert.That(Find("CreateArmyButton").Bottom, Is.GreaterThan(height * 0.89));
             Assert.That(Find("PlayerAlignmentTrackBar").Width, Is.GreaterThan(width * 0.22));

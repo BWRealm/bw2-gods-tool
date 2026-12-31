@@ -86,8 +86,13 @@ internal sealed partial class MainForm
                     height = control.Height;
                     y += (Y(cell.Bottom) - Y(cell.Top) - height) / 2;
                 }
-                if (control is ComboBox combo) combo.DropDownWidth = Math.Max(width, X(255));
                 control.SetBounds(x, y, width, height);
+                if (control is ComboBox combo)
+                {
+                    combo.DropDownWidth = Math.Max(width, X(255));
+                    if (!combo.Focused && combo.DropDownStyle != ComboBoxStyle.DropDownList)
+                        combo.Select(0, 0);
+                }
             }
             sidePanel.Invalidate();
             statusPanel.Invalidate();
@@ -107,7 +112,8 @@ internal sealed partial class MainForm
         var oldBody = bodyFont;
         var oldTitle = titleFont;
         var oldBold = boldFont;
-        Font = bodyFont = new Font("Segoe UI", points);
+        if (Font.Size != points) Font = bodyFont = new Font("Segoe UI", points);
+        else bodyFont = Font;
         titleFont = new Font("Segoe UI", points * 11 / 9);
         boldFont = new Font("Segoe UI", points, FontStyle.Bold);
         gameControlsLabel.Font = playerLabel.Font = creatureControlLabel.Font = titleFont;
@@ -174,9 +180,25 @@ internal sealed partial class MainForm
         Place(advisorsPictureBox, 3, 505, 104, 148);
         Place(websitePicture, 112, 511, 26, 27);
         Place(siteLinkLabel, 141, 514, 84, 22);
+        FitLogo(youtubePicture);
+        FitLogo(discordPicture);
         Place(youtubePicture, 111, 542, 114, 41);
         Place(discordPicture, 111, 585, 114, 41);
         Place(editorVersionLabel, 111, 630, 114, 21);
+    }
+
+    // These two original bitmaps have wide transparent margins. Keep their click
+    // targets separate while fitting the visible logos to the sidebar.
+    private static void FitLogo(PictureBox box)
+    {
+        var logo = box.Image!;
+        box.Image = null;
+        box.Paint += (_, e) =>
+        {
+            int width = Math.Min(box.ClientSize.Width, box.ClientSize.Height * 3);
+            int height = width * logo.Height / logo.Width;
+            e.Graphics.DrawImage(logo, (box.Width - width) / 2, (box.Height - height) / 2, width, height);
+        };
     }
 
     private void BuildPlayerControls()
@@ -221,7 +243,10 @@ internal sealed partial class MainForm
             Place(hold, x + 21, y, 24, 18);
             Place(plus, x + 1, y + 20, 18, 18);
             Place(bar, x + 21, y + 20, 36, 118);
-            Place(caption, x, y + 140, 66, 20);
+            // Hair Length uses the spare room on each side of the shorter labels.
+            int start = column == 4 ? x - 6 : column == 5 ? x + 7 : x;
+            int width = column == 4 ? 79 : column == 5 ? 59 : column == 3 ? 60 : 66;
+            Place(caption, start, y + 140, width, 20);
         }
         Attribute(0, 34, creatureAlignmentCheckBox, creatureAlignmentPlusLabel, creatureAlignmentTrackBar, creatureAlignmentLabel);
         Attribute(1, 34, creatureSizeCheckBox, creatureSizePlusLabel, creatureSizeTrackBar, creatureSizeLabel);

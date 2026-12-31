@@ -294,10 +294,8 @@ namespace Bw2.GodsTool
             workingDirectoryLabel.TabIndex = 292;
             workingDirectoryLabel.Text = "Working Directory";
             // activeDirectoryTextBox
-            activeDirectoryTextBox.Multiline = true;
             activeDirectoryTextBox.Name = "ActiveDirectoryTextBox";
             activeDirectoryTextBox.ReadOnly = true;
-            activeDirectoryTextBox.ScrollBars = System.Windows.Forms.ScrollBars.Both;
             activeDirectoryTextBox.TabIndex = 291;
             // questionMarkSandBoxLandPictureBox
             questionMarkSandBoxLandPictureBox.Image = artwork.Get("Hint");
