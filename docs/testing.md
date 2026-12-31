@@ -6,6 +6,10 @@ The native unit suite checks command IDs, ranges, optional values, numeric conve
 
 Managed tests cover profile encoding, missing settings, write conflicts, backups, command mapping and embedded resource verification. The Windows suite loads the actual x86 bridge, refuses an unrelated executable and exercises both themes and small-window scrolling. CI uploads the screenshots separately from the EXE.
 
+The Windows regression suite exercises a real maximize and restore cycle after scrolling. It also lays out off-screen controls at 998 × 683, 1366 × 704 and 1920 × 1040, opens each menu and checks sibling bounds. The wide previews render each control from its actual bounds because the runner has a smaller desktop.
+
+The voice tests load each of the original eight embedded WAV files with SoundPlayer. They invoke the advisor picture's click handler and capture the selected streams instead of requiring audio hardware. For an audible check, click either advisor, then click again during a line. The new line should interrupt the old one. Confirm that **Help → Hotkey Map** still opens the shortcut sheet.
+
 For a local address and undefined behavior sanitizer run with Clang, use a separate build directory.
 
 ```sh
@@ -23,7 +27,7 @@ The original effect writer addressed row 5, column 10 of a 5 by 4 array. Undefin
 | Effect and object payloads overlap | [Session test](../tests/integration/session.cpp) submits both and checks their distinct values after a transfer. |
 | Invalid selections reach the game | [Protocol tests](../tests/unit/protocol.cpp) check numeric limits. [Managed tests](../tests/managed/CoreTests.cs) check ID translation and effect duration. |
 | Missing game objects or a failed spawn | [Windows fixture](../tests/integration/game.cpp) simulates a missing hand, town, opponent and town centre, then returns a failed creation. |
-| Controls are cut off at startup | [Form tests](../tests/managed/WindowsTests.cs) measure the first layout, both hand actions and small-window scrollbars. |
+| Controls are cut off at startup | [Form tests](../tests/managed/WindowsTests.cs) measure the first layout, both hand actions and small-window scrollbars. [Resize tests](../tests/managed/EditorRegressionTests.cs) check expanded layouts and the advisor button. |
 
 ## Manual game checks
 

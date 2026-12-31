@@ -9,7 +9,7 @@ An offline editor for **Black & White 2 (2005)** by Egerion. Change player and c
 
 ![The original editor in light mode](docs/editor.png)
 
-[View the dark theme](docs/editor-dark.png)
+[Dark theme](docs/editor-dark.png) · [Wide layout at 1920 × 1040](docs/editor-wide.png)
 
 ## Run the editor
 
@@ -19,7 +19,7 @@ An offline editor for **Black & White 2 (2005)** by Egerion. Change player and c
 4. Check **Enable Cheats**. Wait for **In game** before applying changes. A lock holds the selected value over subsequent turns.
 5. Uncheck **Enable Cheats** before closing. Restart the game before changing editor versions.
 
-Use **Options** to switch themes and **Help** for the hotkey sheet. Enable hotkeys in the left panel. They apply while the game has focus.
+Click the advisors in the bottom left to hear a random line from the original editor. Use **Options** to switch themes and **Help → Hotkey Map** for the shortcut sheet. Enable hotkeys in the left panel. They apply while the game has focus.
 
 - **Profiles** — Close the game before choosing **Save profile**. The previous game settings are kept in `Settings.ini.bak`.
 - **Visual effects** — Select an effect. The next fields set scale (currently 1) and duration (1–60 seconds). Place the hand over the target before choosing **Create**.
@@ -57,4 +57,4 @@ The script compiles Microsoft Detours from a pinned, checksum-verified source ar
 
 ## License and credits
 
-The editor code is licensed under [GPL-3.0-only](LICENSE). Microsoft Detours is distributed under the [MIT license](https://github.com/microsoft/Detours/blob/e4bfd6b03e50de46b47abfbd1e46b384f0c5f833/LICENSE.md). Both notices are accessible from **Help → About**. This independent fan project is unaffiliated with Lionhead Studios or Electronic Arts. The original game, related artwork, names and third-party logos belong to their respective owners. The code license grants no rights to those assets.
+The editor code is licensed under [GPL-3.0-only](LICENSE). Microsoft Detours is distributed under the [MIT license](https://github.com/microsoft/Detours/blob/e4bfd6b03e50de46b47abfbd1e46b384f0c5f833/LICENSE.md). Both notices are accessible from **Help → About**. This independent fan project is unaffiliated with Lionhead Studios or Electronic Arts. The original game, the eight advisor voice clips, related artwork, names and third-party logos belong to their respective owners. The code license grants no rights to those assets.

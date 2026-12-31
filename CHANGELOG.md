@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1
+
+- Restore the eight original spoken lines when clicking the advisors. Keep the shortcut sheet under Help.
+- Resize the classic three-column workspace with the window. Keep scrolling available on smaller displays.
+- Separate the menu, profile and game controls. Give the two hand actions room to display together.
+
 ## 0.7.0
 
 First public build of the modernized editor. The original code and interface are by Egerion.
